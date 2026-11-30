@@ -11,6 +11,20 @@
    - questions: 2 ou 3 perguntas {t:'choice', q, options} (a primeira opção é a certa) */
 window.HM_NEWS = [
   {
+    id:'2026-11-30', date:'30 de novembro de 2026', title:'Amsterdam lights up its winter nights', source:'AmsterdamLightFestival.com',
+    paras:[
+      {en:"Winter evenings in Amsterdam are long and dark, but now they are full of colour. The Amsterdam Light Festival opened on 26 November. This is its 15th [[edition|edição]]. Artists put light [[artworks|obras de arte]] beside the canals, above them and even in the water. You can enjoy them until 17 January 2027.", pt:'As noites de inverno em Amsterdã são longas e escuras, mas agora estão cheias de cor. O Amsterdam Light Festival abriu em 26 de novembro. Esta é a sua 15ª edição. Artistas colocaram obras de luz ao lado dos canais, acima deles e até dentro da água. Você pode apreciá-las até 17 de janeiro de 2027.'},
+      {en:"The lights are on every day from 4:30 p.m. until 11 p.m. On New Year's Eve, 31 December, they go off earlier, at 9 p.m. You can follow the walking [[route|trajeto]], which is 4.5 kilometres long. You do not need to do everything at once. Walk slowly, take photos and stop for a hot drink.", pt:'As luzes ficam acesas todos os dias das 16h30 às 23h. Na véspera de Ano-Novo, 31 de dezembro, elas se apagam mais cedo, às 21h. Você pode seguir o trajeto a pé, que tem 4,5 quilômetros. Não precisa fazer tudo de uma vez. Caminhe devagar, tire fotos e pare para uma bebida quente.'},
+      {en:"You can also see the lights from the water. A boat [[cruise|passeio de barco]] takes about 75 minutes. Some boats are covered and heated. There are open boats too, with a closer view. On a cold night, you can ask: \"Excuse me, could I have a blanket, please?\" Dress warmly, with gloves and a hat.", pt:'Você também pode ver as luzes da água. Um passeio de barco dura cerca de 75 minutos. Alguns barcos são cobertos e aquecidos. Também há barcos abertos, com uma vista mais de perto. Numa noite fria, você pode perguntar: "Com licença, pode me dar um cobertor, por favor?" Vista roupas quentes, com luvas e gorro.'},
+      {en:"Here is a travel tip. If you choose a cruise, buy your ticket online and keep your booking on your phone. Amsterdam has many canals, and they can look the same at night. If you cannot find your way, ask someone: \"Could you help me, please? I'm lost.\" Speak slowly and show the address.", pt:'Aqui vai uma dica de viagem. Se escolher um passeio de barco, compre o ingresso pela internet e guarde a reserva no celular. Amsterdã tem muitos canais, e eles podem parecer iguais à noite. Se não encontrar o caminho, pergunte a alguém: "Pode me ajudar, por favor? Estou perdida." Fale devagar e mostre o endereço.'}
+    ],
+    questions:[
+      {t:'choice', q:'Até quando dá para ver o Amsterdam Light Festival?', options:['Até 17 de janeiro de 2027','Até 5 de dezembro de 2026','Até 31 de dezembro de 2026'], why:'<span class="eng">until 17 January 2027</span> = até 17 de janeiro de 2027.'},
+      {t:'choice', q:'Em que horário as luzes ficam acesas na maioria dos dias?', options:['Das 16h30 às 23h','Das 20h até o amanhecer','Das 14h30 às 21h']},
+      {t:'choice', q:'O que a turista pode pedir numa noite fria no barco?', options:['Um cobertor','Um fone de ouvido','Um café da manhã'], why:'<span class="eng">blanket</span> = cobertor.'}
+    ]
+  },
+  {
     id:'2026-11-16', date:'16 de novembro de 2026', title:'Sinterklaas arrives in Grave', source:'Omroep Brabant',
     paras:[
       {en:"On Saturday, 14 November, the Netherlands started its favourite children's party. Every year, Sinterklaas, a kind old [[bishop|bispo]] with a white beard, arrives by steamboat. This year, the big national arrival, called the intocht, was in Grave, a small town on the river Maas. It was the first time in Brabant since 2000.", pt:'No sábado, 14 de novembro, a Holanda começou sua festa infantil favorita. Todo ano, Sinterklaas, um bondoso bispo idoso de barba branca, chega de barco a vapor. Neste ano, a grande chegada nacional, chamada intocht, foi em Grave, uma cidadezinha às margens do rio Maas. Foi a primeira vez em Brabante desde 2000.'},
