@@ -206,6 +206,9 @@ ul.checks li::before{content:'✓';position:absolute;left:4px;top:0;color:var(--
 .options.row{flex-direction:row;flex-wrap:wrap}
 .options.row .opt{flex:1 1 28%;justify-content:center;text-align:center}
 .opt{display:flex;align-items:center;min-height:62px;padding:12px 18px;border-radius:16px;border:2px solid var(--line);background:var(--surface);box-shadow:0 3px 0 var(--line);font-size:1.08rem;text-align:left;width:100%;line-height:1.3}
+.opt-in{display:flex;flex-direction:column;gap:3px}
+.opt-pt{font-size:.86rem;font-weight:400;color:var(--muted);line-height:1.3}
+.opt.is-good .opt-pt,.opt.is-bad .opt-pt{color:inherit;opacity:.8}
 .opt.is-good{border-color:var(--good);background:var(--good-soft);box-shadow:0 3px 0 var(--good);color:var(--good-ink);font-weight:700}
 .opt.is-bad{border-color:var(--bad);background:var(--bad-soft);box-shadow:0 3px 0 var(--bad);color:var(--bad-ink)}
 [inert] .opt,[inert] .mt,[inert] .sw{cursor:default}
@@ -428,6 +431,10 @@ function nm(){ return (S.name||'').trim().split(/\s+/)[0] || 'Você'; }
 // Palavras marcadas com [[palavra|tradução]] viram botões com tradução
 const md = s => String(s).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (m,a,b) => `<button class="gl" data-act="gloss" data-g="${esc(b)}" data-say="${esc(a)}">${a}</button>`);
 const alt = v => v === 'm' ? ' data-alt' : '';
+// Opção em inglês com a tradução em português embaixo, menor (quando existe e é diferente)
+const optLabel = (en, pt) => pt && pt.trim().toLowerCase() !== String(en).trim().toLowerCase()
+  ? `<span class="opt-in"><span lang="en">${esc(en)}</span><span class="opt-pt">${esc(pt)}</span></span>`
+  : esc(en);
 
 // Expressões que ela já aprendeu: as das etapas concluídas e as da etapa atual
 const learnedKW = stageId => KW.filter(k => S.done[k.stage] || k.stage === stageId);
@@ -795,22 +802,22 @@ const STEP = {
     };
   },
   choice(st){
-    st._opts = st._opts || shuffle(st.options.map((o,i) => ({o, ok:i===0})));
+    st._opts = st._opts || shuffle(st.options.map((o,i) => ({o, ok:i===0, pt:(st.optPt||[])[i]})));
     return {
       html:`${thinking(st._tries ? 'Vamos tentar de novo' : 'Escolha a resposta certa')}
         <h2 class="q">${st.q}</h2>
-        <div class="options">${st._opts.map((x,i) => `<button class="opt" data-act="pick" data-i="${i}">${esc(x.o)}</button>`).join('')}</div>`
+        <div class="options">${st._opts.map((x,i) => `<button class="opt" data-act="pick" data-i="${i}">${optLabel(x.o, x.pt)}</button>`).join('')}</div>`
     };
   },
   listen(st){
-    st._opts = st._opts || shuffle(st.options.map((o,i) => ({o, ok:i===0})));
+    st._opts = st._opts || shuffle(st.options.map((o,i) => ({o, ok:i===0, pt:(st.optPt||[])[i]})));
     const a = esc(strip(st.en));
     return {
       html:`${thinking(st._tries ? 'Vamos tentar de novo' : 'Ouça com atenção')}
         <h2 class="q">${st.q}</h2>
         <button class="bigplay" data-say="${a}"${alt(st.v)} aria-label="Ouvir de novo">${ICON}</button>
         <div class="audio-row"><button class="btn audio" data-say="${a}"${alt(st.v)} data-slow>🐢 Ouvir devagar</button></div>
-        <div class="options">${st._opts.map((x,i) => `<button class="opt" data-act="pick" data-i="${i}">${esc(x.o)}</button>`).join('')}</div>`,
+        <div class="options">${st._opts.map((x,i) => `<button class="opt" data-act="pick" data-i="${i}">${optLabel(x.o, x.pt)}</button>`).join('')}</div>`,
       mount(){ setTimeout(() => tts.say(st.en, {alt: st.v === 'm'}), 300); }
     };
   },
@@ -911,7 +918,7 @@ const STEP = {
       st._opts = st._opts || shuffle(node.choices.map((c,i) => i));
       turn = `<div class="mascot">${avatar('pensativo','s')}<p class="turn-q">O que você responde?</p></div>
         <div class="options">${st._opts.map(i => { const c = node.choices[i];
-          return `<button class="opt" data-act="dpick" data-i="${i}" ${c.en ? 'lang="en"' : ''}>${esc(c.en || c.pt)}</button>`; }).join('')}</div>`;
+          return `<button class="opt" data-act="dpick" data-i="${i}">${c.en ? optLabel(c.en, c.pt) : esc(c.pt)}</button>`; }).join('')}</div>`;
     } else if (st._phase === 'fb'){
       const c = st._last;
       const head = {best:'Ótima resposta!', ok:'Funciona, mas dá para melhorar', bad: st.noRetry ? 'Resposta arriscada' : 'Essa não funciona aqui'}[c.q];

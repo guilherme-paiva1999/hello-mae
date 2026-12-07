@@ -39,7 +39,7 @@ const STAGES = [
         {en:'OK.', pt:'Ok.', q:'ok', fb:'Não está errado, mas um <b>Thank you</b> faz toda a diferença.'},
         {en:"You're welcome.", pt:'De nada.', q:'bad', fb:'<b>You\'re welcome</b> é "de nada". Quem recebe a comida agradece: <b>Thank you!</b>'}]}
     ]},
-    {t:'choice', q:'Tem uma pessoa sentada no seu assento. O que você diz?', options:["Excuse me, I think you're in my seat.", 'Get out of my seat.', 'Sorry, this is mine chair.'], en:"Excuse me, I think you're in my seat.", why:'<b>Excuse me, I think...</b> é educado e firme. "Get out" é grosseiro, e "mine chair" está errado.'},
+    {t:'choice', q:'Tem uma pessoa sentada no seu assento. O que você diz?', options:["Excuse me, I think you're in my seat.", 'Get out of my seat.', 'Sorry, this is mine chair.'], optPt:['Com licença, acho que você está no meu assento.', 'Saia do meu assento.', 'Desculpe, esta é minha cadeira.'], en:"Excuse me, I think you're in my seat.", why:'<b>Excuse me, I think...</b> é educado e firme. "Get out" é grosseiro, e "mine chair" está errado.'},
     {t:'build', pt:'Pode me ajudar com a minha mala?', answer:['Could','you','help','me','with','my','bag?'], extra:['to','for'], en:'Could you help me with my bag?'},
     {t:'listen', en:'We will be landing shortly.', v:'m', q:'O que significa este aviso?', options:['Vamos pousar em breve','Vamos decolar agora','O jantar vai ser servido']}
   ]
@@ -57,15 +57,15 @@ const STAGES = [
     {t:'phrase', en:"Tourism. I'm here on holiday.", pt:'Turismo. Estou aqui de férias.', note:'Nos Estados Unidos dizem <i>vacation</i>. Na Europa, <b>holiday</b>.'},
     {t:'phrase', en:'How long are you staying?', v:'m', pt:'Quanto tempo você vai ficar?'},
     {t:'phrase', en:"I'm staying for three weeks. I fly back on the 20th of May.", pt:'Vou ficar três semanas. Volto no dia 20 de maio.', note:'Diga sempre a data de volta. Isso mostra que você tem passagem e vai embora no prazo.'},
-    {t:'listen', optLang:'en', en:'How long are you staying?', v:'m', q:'Ouça a pergunta e escolha a melhor resposta.', options:['For three weeks.','At a hotel in Amsterdam.','Tourism.'], why:'<b>How long</b> = quanto tempo.'},
+    {t:'listen', optLang:'en', en:'How long are you staying?', v:'m', q:'Ouça a pergunta e escolha a melhor resposta.', options:['For three weeks.','At a hotel in Amsterdam.','Tourism.'], optPt:['Por três semanas.', 'Num hotel em Amsterdam.', 'Turismo.'], why:'<b>How long</b> = quanto tempo.'},
     {t:'phrase', en:'Where are you staying?', v:'m', pt:'Onde você vai ficar hospedada?'},
     {t:'phrase', en:'At a hotel in Amsterdam. Here is my booking.', pt:'Num hotel em Amsterdam. Aqui está minha reserva.'},
     {t:'phrase', en:'Do you have a return ticket?', v:'m', pt:'Você tem passagem de volta?'},
-    {t:'choice', q:'O oficial pergunta: <span class="eng">Business or pleasure?</span> Você é turista. O que responder?', options:["Pleasure. I'm here on holiday.", 'Business.', 'Yes, please.'], en:"Pleasure. I'm here on holiday.", why:'<b>Pleasure</b> = lazer. <b>Business</b> seria negócios, que não é o seu caso.'},
+    {t:'choice', q:'O oficial pergunta: <span class="eng">Business or pleasure?</span> Você é turista. O que responder?', options:["Pleasure. I'm here on holiday.", 'Business.', 'Yes, please.'], optPt:['Lazer. Estou aqui de férias.', 'Negócios.', 'Sim, por favor.'], en:"Pleasure. I'm here on holiday.", why:'<b>Pleasure</b> = lazer. <b>Business</b> seria negócios, que não é o seu caso.'},
     {t:'listen', en:'Please put your fingers on the scanner.', v:'m', q:'O que o oficial pediu?', options:['Colocar os dedos no leitor','Olhar para a câmera','Mostrar a passagem de volta']},
     {t:'listen', en:'Please look at the camera.', v:'m', q:'E agora, o que ele pediu?', options:['Olhar para a câmera','Tirar os óculos','Esperar na fila']},
     {t:'match', pairs:[['return ticket','passagem de volta'],['booking','reserva'],['travel insurance','seguro-viagem'],['queue','fila']]},
-    {t:'choice', optLang:'en', q:'Qual destas respostas pode te trazer <b>problemas</b> na imigração?', options:['I might look for a job here.', "I'm visiting museums and canals.", "I'm going back to Brazil on the 20th of May."], why:'<b>Job</b> (trabalho) é a palavra que você nunca deve usar como turista. Nem de brincadeira.'},
+    {t:'choice', optLang:'en', q:'Qual destas respostas pode te trazer <b>problemas</b> na imigração?', options:['I might look for a job here.', "I'm visiting museums and canals.", "I'm going back to Brazil on the 20th of May."], optPt:['Talvez eu procure um emprego aqui.', 'Vou visitar museus e canais.', 'Volto para o Brasil no dia 20 de maio.'], why:'<b>Job</b> (trabalho) é a palavra que você nunca deve usar como turista. Nem de brincadeira.'},
     {t:'fill', text:'Could you speak more ___, please?', options:['slowly','slow','slowing'], en:'Could you speak more slowly, please?', pt:'Pode falar mais devagar, por favor?', why:'Para dizer <i>como</i> alguém fala, use a forma com <b>-ly</b>: slow → <b>slowly</b>.'},
     {t:'explain', kicker:'Pronta para treinar?', title:'Agora, o simulador', body:'<p>Na área de <b>Jogos</b>, o <b>Simulador de imigração</b> faz a entrevista completa com o oficial, em áudio, com perguntas diferentes a cada vez.</p><p>Faça pelo menos uma vez por semana até a viagem.</p>'}
   ]
@@ -161,7 +161,7 @@ const STAGES = [
         {en:"No, that's all. Thank you very much!", pt:'Não, é só isso. Muito obrigada!', q:'best', fb:'Check-in feito, todo em inglês! 🎉'},
         {en:'No.', pt:'Não.', q:'ok', fb:'Funciona. Com um <b>thank you</b> fica perfeito.'}]}
     ]},
-    {t:'choice', q:'Seu quarto está gelado. O que você diz na recepção?', options:["The heating in my room isn't working.", 'My room is very hot.', 'I want to change my hotel.'], en:"The heating in my room isn't working."},
+    {t:'choice', q:'Seu quarto está gelado. O que você diz na recepção?', options:["The heating in my room isn't working.", 'My room is very hot.', 'I want to change my hotel.'], optPt:['O aquecedor do meu quarto não está funcionando.', 'Meu quarto está muito quente.', 'Quero trocar de hotel.'], en:"The heating in my room isn't working."},
     {t:'listen', en:'Breakfast is served from seven to ten on the ground floor.', v:'m', q:'Quando e onde é o café da manhã?', options:['Das 7h às 10h, no térreo','Das 10h às 7h, no quarto andar','Das 7h às 10h, no quarto'], why:'<b>Ground floor</b> = térreo.'}
   ]
 },
@@ -190,6 +190,137 @@ const STAGES = [
     {t:'listen', en:'Take one tablet twice a day after meals.', v:'m', q:'Como tomar o remédio?', options:['Um comprimido duas vezes por dia, depois das refeições','Dois comprimidos uma vez por dia, antes das refeições','Um comprimido a cada duas horas'], why:'<b>Twice a day</b> = duas vezes por dia. <b>After meals</b> = depois das refeições.'},
     {t:'choice', q:'Qual é o número de emergência na Holanda?', options:['112','190','911'], why:'O <b>112</b> funciona em toda a Europa.'},
     {t:'build', pt:'Não estou me sentindo bem.', answer:['I',"don't",'feel','well.'], extra:['am','bad'], en:"I don't feel well."}
+  ]
+},
+{
+  id:'s7', emoji:'☕', title:'Pela cidade', sub:'Cafés, museus, bicicletas e direções',
+  steps:[
+    {t:'explain', kicker:'Etapa 7', title:'Passeando por Amsterdam', body:'<p>Amsterdam se conhece a pé, mas cuidado: as <b>bicicletas</b> estão por toda parte. A ciclovia (<b>bike lane</b>, em holandês <i>fietspad</i>) costuma ser <b>avermelhada</b>. Não ande por ela, e olhe para os dois lados antes de atravessar.</p><p>Os museus mais famosos vendem ingresso com <b>horário marcado</b>. A Casa de Anne Frank vende <b>só pela internet</b>, no site oficial, e os ingressos acabam rápido: compre com semanas de antecedência.</p><div class="alert"><b>Atenção:</b> na Holanda, <b>coffeeshop</b> não é cafeteria! É uma loja que vende maconha. Para tomar café, procure um <b>café</b> ou uma <b>koffiebar</b>.</div>'},
+    {t:'phrase', en:'Excuse me, how do I get to the Rijksmuseum?', pt:'Com licença, como eu chego ao Rijksmuseum?', note:'<b>How do I get to...?</b> serve para qualquer lugar: <i>How do I get to the station?</i> (a estação), <i>How do I get to my hotel?</i>'},
+    {t:'phrase', en:'Is it far from here?', pt:'É longe daqui?'},
+    {t:'phrase', en:"No, it's about ten minutes on foot.", v:'m', pt:'Não, são uns dez minutos a pé.', note:'<b>On foot</b> = a pé. <b>By tram</b> = de bonde, <b>by bike</b> = de bicicleta.'},
+    {t:'phrase', en:'Go straight on and turn left at the bridge.', v:'m', pt:'Siga em frente e vire à esquerda na ponte.', note:'As direções mais comuns: <b>turn left</b> (vire à esquerda), <b>turn right</b> (vire à direita), <b>go straight on</b> (siga em frente).'},
+    {t:'phrase', en:'A cappuccino and a slice of apple pie, please.', pt:'Um cappuccino e uma fatia de torta de maçã, por favor.', note:'A torta de maçã holandesa (<i>appeltaart</i>) é famosa. Peça com <b>whipped cream</b> (chantilly)!'},
+    {t:'listen', en:'Turn right after the bridge, and the museum is on your left.', v:'m', q:'Como chegar ao museu?', options:['Virar à direita depois da ponte; o museu fica à esquerda','Virar à esquerda antes da ponte; o museu fica à direita','Seguir em frente até a estação'], why:'<b>Turn right</b> = vire à direita. <b>On your left</b> = à sua esquerda.'},
+    {t:'fill', text:'How do I get ___ the station?', options:['to','for','in'], en:'How do I get to the station?', pt:'Como eu chego à estação?', why:'Para dizer aonde você quer ir, use <b>to</b>: <i>get to</i>, <i>go to</i>.'},
+    {t:'dialog', title:'Perdida perto dos canais', scene:'Você quer ir à Casa de Anne Frank, mas não acha o caminho. Um senhor está parado ao lado da bicicleta dele.', who:'Senhor', v:'m', nodes:[
+      {en:'Hello! You look a bit lost. Can I help you?', pt:'Olá! Você parece um pouco perdida. Posso ajudar?', choices:[
+        {en:'Yes, please! How do I get to the Anne Frank House?', pt:'Sim, por favor! Como eu chego à Casa de Anne Frank?', q:'best', fb:'Perfeito: agradeceu e perguntou com <b>How do I get to...?</b>'},
+        {en:'Anne Frank?', pt:'Anne Frank?', q:'ok', fb:'Ele vai entender, mas a frase completa é mais clara: <b>How do I get to the Anne Frank House?</b>'},
+        {en:'No, thank you. I am lost.', pt:'Não, obrigada. Estou perdida.', q:'bad', fb:'Você disse "não" para a ajuda e depois disse que está perdida! Aceite: <b>Yes, please!</b>'}]},
+      {en:'Go straight on along this canal, then turn right at the church. You will see the queue.', pt:'Siga em frente ao longo deste canal e vire à direita na igreja. Você vai ver a fila.', choices:[
+        {en:'Straight on, then right at the church. Is it far from here?', pt:'Em frente, depois à direita na igreja. É longe daqui?', q:'best', fb:'Ótimo: repetiu o caminho para confirmar e ainda perguntou a distância.'},
+        {en:'OK.', pt:'Ok.', q:'ok', fb:'Tudo bem, mas repetir o caminho ajuda a não se perder de novo.'},
+        {en:'Left at the church?', pt:'À esquerda na igreja?', q:'bad', fb:'Ele disse <b>turn right</b>: à <b>direita</b>. Em dúvida, peça: <i>Could you repeat that, please?</i>'}]},
+      {en:"No, it's only five minutes on foot. Do you have a ticket? They only sell them online.", pt:'Não, são só cinco minutos a pé. Você tem ingresso? Eles só vendem pela internet.', choices:[
+        {en:'Yes, I bought it online. Thank you so much!', pt:'Sim, comprei pela internet. Muito obrigada!', q:'best', fb:'Perfeito! E ótima dica para a viagem: compre o ingresso antes.'},
+        {en:'No. Can I buy it there?', pt:'Não. Posso comprar lá?', q:'ok', fb:'Boa pergunta, mas a resposta é não: na Casa de Anne Frank o ingresso é <b>só pela internet</b>.'}]}
+    ]},
+    {t:'choice', q:'Você quer tomar um café com torta. Onde você entra?', options:['Num café ou numa koffiebar','Num coffeeshop','Numa apotheek'], why:'Na Holanda, <b>coffeeshop</b> vende maconha. Café de verdade é no <b>café</b> ou na <b>koffiebar</b>. <i>Apotheek</i> é farmácia.'},
+    {t:'choice', q:'Você está andando e vê uma faixa avermelhada cheia de bicicletas. O que fazer?', options:['Não andar por ela e atravessar olhando para os dois lados','Andar por ela, porque é mais larga','Parar no meio para tirar foto'], why:'A faixa avermelhada é a ciclovia (<b>bike lane</b>). As bicicletas passam rápido e tocam a campainha: fique na calçada.'},
+    {t:'match', pairs:[['Turn left','Vire à esquerda'],['Turn right','Vire à direita'],['Go straight on','Siga em frente'],['on foot','a pé']]},
+    {t:'build', pt:'É longe daqui?', answer:['Is','it','far','from','here?'], extra:['to','of'], en:'Is it far from here?'}
+  ]
+},
+{
+  id:'s8', emoji:'🛍️', title:'Compras', sub:'Preços, tamanhos e "só cartão"',
+  steps:[
+    {t:'explain', kicker:'Etapa 8', title:'Comprando na Holanda', body:'<p>A Holanda quase não usa mais dinheiro vivo. Em muitas lojas você vai ver a placa <b>"PIN only"</b> ou <b>"Alleen pin"</b>: <b>só aceita cartão</b>.</p><p>Leve um cartão por aproximação e <b>um pouco de euros</b> em dinheiro para feirinhas e barracas. Algumas lojas aceitam só cartão de <b>débito</b>: tenha um segundo cartão por garantia.</p><p>No supermercado (como Albert Heijn e Jumbo), a sacola é paga: leve uma sacola sua. Roupas e sapatos usam a numeração europeia: o tamanho de sapato costuma ser 1 ou 2 números acima do brasileiro.</p>'},
+    {t:'phrase', en:'How much is this?', pt:'Quanto custa isto?', note:'Para várias coisas: <b>How much are these?</b> (Quanto custam estes?)'},
+    {t:'phrase', en:"I'm just looking, thank you.", pt:'Só estou olhando, obrigada.', note:'A resposta educada quando o vendedor pergunta <i>Can I help you?</i> e você ainda não quer nada.'},
+    {t:'phrase', en:'Do you have this in a smaller size?', pt:'Você tem isto num tamanho menor?', note:'<b>Smaller</b> = menor, <b>bigger</b> = maior. Os tamanhos de roupa: <b>small</b> (P), <b>medium</b> (M), <b>large</b> (G).'},
+    {t:'phrase', en:'Can I pay by card?', pt:'Posso pagar com cartão?'},
+    {t:'phrase', en:'Could I have a receipt, please?', pt:'Pode me dar o recibo, por favor?'},
+    {t:'phrase', en:'Do you need a bag?', v:'m', pt:'Você precisa de sacola?'},
+    {t:'listen', en:"That's twelve euros fifty, please.", v:'m', q:'Quanto custa?', options:['€ 12,50','€ 20,50','€ 2,15'], why:'<b>Twelve</b> = 12, <b>fifty</b> = 50. Cuidado: <i>twenty</i> é 20.'},
+    {t:'fill', text:'Do you have this in a ___ size?', options:['bigger','more big','big'], en:'Do you have this in a bigger size?', pt:'Você tem isto num tamanho maior?', why:'Em inglês, "maior" é <b>bigger</b>. Nunca diga "more big".'},
+    {t:'dialog', title:'Na loja de roupas', scene:'Você entrou numa loja no centro de Amsterdam e gostou de um casaco quentinho.', who:'Vendedor', v:'m', nodes:[
+      {en:'Hi there! Can I help you?', pt:'Olá! Posso ajudar?', choices:[
+        {en:"I'm just looking, thank you.", pt:'Só estou olhando, obrigada.', q:'best', fb:'Educada e clara. Ele vai deixar você olhar com calma.'},
+        {en:'No.', pt:'Não.', q:'ok', fb:'Funciona, mas soa seco. Prefira <b>I\'m just looking, thank you.</b>'},
+        {en:'Yes, I want everything.', pt:'Sim, eu quero tudo.', q:'bad', fb:'Engraçado, mas não é o que você quer dizer! Se ainda está olhando: <b>I\'m just looking.</b>'}]},
+      {en:'Would you like to try it on? The fitting rooms are over there.', pt:'Você gostaria de experimentar? Os provadores ficam ali.', choices:[
+        {en:'Yes, please. Do you have it in a medium?', pt:'Sim, por favor. Você tem em M?', q:'best', fb:'Ótimo: aceitou e já pediu o tamanho.'},
+        {en:'Yes.', pt:'Sim.', q:'ok', fb:'Correto! Aproveite para dizer o tamanho: <b>Do you have it in a medium?</b>'},
+        {en:'How much is the fitting room?', pt:'Quanto custa o provador?', q:'bad', fb:'O provador (<b>fitting room</b>) é de graça! Pergunte o preço do casaco: <b>How much is this?</b>'}]},
+      {en:"That's eighty-nine euros. Do you need a bag?", pt:'São oitenta e nove euros. Você precisa de sacola?', choices:[
+        {en:'No, thanks. Can I pay by card?', pt:'Não, obrigada. Posso pagar com cartão?', q:'best', fb:'Perfeito, e ainda economizou a sacola.'},
+        {en:'Card.', pt:'Cartão.', q:'ok', fb:'Ele entende, mas a frase completa é mais gentil: <b>Can I pay by card?</b>'},
+        {en:'Eighteen euros? Great!', pt:'Dezoito euros? Ótimo!', q:'bad', fb:'Cuidado com os números: <b>eighty-nine</b> é 89, não 18 (<i>eighteen</i>). Na dúvida, peça para ver o valor na maquininha.'}]},
+      {en:"Sorry, we only take debit cards here. Do you have one, or cash?", pt:'Desculpe, aqui só aceitamos cartão de débito. Você tem um, ou dinheiro?', choices:[
+        {en:"No problem. I'll pay in cash. Could I have a receipt, please?", pt:'Sem problema. Vou pagar em dinheiro. Pode me dar o recibo, por favor?', q:'best', fb:'Perfeito: resolveu e ainda pediu o recibo.'},
+        {en:'Why?', pt:'Por quê?', q:'ok', fb:'Muitas lojas holandesas não aceitam cartão de crédito. Por isso é bom ter um de débito ou um pouco de dinheiro.'}]}
+    ]},
+    {t:'choice', q:'Na porta da loja tem uma placa: <span class="eng">PIN only</span>. O que significa?', options:['Só aceita cartão, não aceita dinheiro','Só aceita dinheiro','Precisa de senha para entrar'], why:'Na Holanda, <b>pinnen</b> é pagar com cartão. <b>PIN only</b> (ou <i>Alleen pin</i>) = só cartão.'},
+    {t:'match', pairs:[['receipt','recibo'],['size','tamanho'],['fitting room','provador'],['in cash','em dinheiro']]},
+    {t:'build', pt:'Posso pagar com cartão?', answer:['Can','I','pay','by','card?'], extra:['with','money'], en:'Can I pay by card?'}
+  ]
+},
+{
+  id:'s9', emoji:'💬', title:'Conversando com holandeses', sub:'Bate-papo, jeito holandês e amizades',
+  steps:[
+    {t:'explain', kicker:'Etapa 9', title:'O jeito holandês', body:'<p>Quase todos os holandeses falam <b>inglês muito bem</b>. Não tenha vergonha: eles gostam de conversar com turistas.</p><p>Eles são <b>diretos</b>: dizem "não" sem rodeios. Isso não é grosseria, é o jeito deles.</p><p>Com quem você acabou de conhecer, o normal é um <b>aperto de mão</b>. Uma palavra que você vai ouvir muito: <b>gezellig</b> (fala-se "rrêzélirr"), que quer dizer "aconchegante, gostoso, agradável".</p><div class="alert"><b>Três palavras em holandês que abrem sorrisos:</b> <i>Hoi</i> (oi), <i>Dank je wel</i> (obrigada) e <i>Doei</i> (tchau).</div>'},
+    {t:'phrase', en:"Nice to meet you. I'm from Brazil.", pt:'Prazer em te conhecer. Eu sou do Brasil.'},
+    {t:'phrase', en:'Do you speak English?', pt:'Você fala inglês?', note:'Na Holanda a resposta quase sempre é <i>Yes, of course!</i>'},
+    {t:'phrase', en:"Sorry, I don't speak Dutch.", pt:'Desculpe, eu não falo holandês.', note:'<b>Dutch</b> = holandês (a língua e as pessoas). <b>The Netherlands</b> = a Holanda.'},
+    {t:'phrase', en:"It's my first time in the Netherlands.", pt:'É a minha primeira vez na Holanda.'},
+    {t:'phrase', en:'What do you recommend?', pt:'O que você recomenda?', note:'Ótima pergunta para garçons e moradores: <i>What do you recommend in Amsterdam?</i>'},
+    {t:'phrase', en:'The weather is so cold today!', pt:'O tempo está tão frio hoje!', note:'Falar do tempo (<b>weather</b>) é o assunto preferido para puxar conversa. Calor: <i>It\'s so warm today!</i>'},
+    {t:'listen', en:'Where in Brazil are you from?', v:'m', q:'O que ele perguntou?', options:['De que lugar do Brasil você é','Há quanto tempo você está no Brasil','Se você gosta do Brasil'], why:'<b>Where in Brazil</b> = em que lugar do Brasil. Responda com a sua cidade: <i>I\'m from São Paulo.</i>'},
+    {t:'fill', text:"I'm ___ Brazil.", options:['from','of','in'], en:"I'm from Brazil.", pt:'Eu sou do Brasil.', why:'Para dizer de onde você é, use <b>from</b>.'},
+    {t:'dialog', title:'Uma vizinha de mesa', scene:'Você está num café cheio. Uma senhora holandesa se aproxima da sua mesa.', who:'Anna', nodes:[
+      {en:'Hi! Sorry, is this seat free?', pt:'Oi! Desculpe, este lugar está livre?', choices:[
+        {en:'Yes, of course. Please sit down.', pt:'Sim, claro. Pode sentar.', q:'best', fb:'Simpática e clara. Aí começa a conversa!'},
+        {en:'Yes.', pt:'Sim.', q:'ok', fb:'Correto! Um <b>Please sit down</b> deixa mais acolhedor.'},
+        {en:'No, I am free.', pt:'Não, eu estou livre.', q:'bad', fb:'Ela perguntou sobre o <b>lugar</b>, não sobre você! Se está livre: <b>Yes, of course.</b>'}]},
+      {en:'Thank you! Are you on holiday here?', pt:'Obrigada! Você está de férias aqui?', choices:[
+        {en:"Yes, I'm from Brazil. It's my first time in the Netherlands.", pt:'Sim, eu sou do Brasil. É a minha primeira vez na Holanda.', q:'best', fb:'Perfeito: respondeu e deu assunto para a conversa continuar.'},
+        {en:'Holiday.', pt:'Férias.', q:'ok', fb:'Ela entende, mas conte um pouco mais: de onde você é, se é a primeira vez...'},
+        {en:'Sorry, I don\'t speak Dutch.', pt:'Desculpe, eu não falo holandês.', q:'bad', fb:'Ela já está falando inglês com você! Pode responder em inglês: <b>Yes, I\'m on holiday.</b>'}]},
+      {en:'Oh, lovely! What do you think of Amsterdam?', pt:'Que ótimo! O que você está achando de Amsterdam?', choices:[
+        {en:"I love it! The canals are beautiful, but the weather is so cold!", pt:'Estou adorando! Os canais são lindos, mas o tempo está tão frio!', q:'best', fb:'Ótimo! Elogiou a cidade e reclamou do frio, como uma holandesa de verdade. 😄'},
+        {en:'Good.', pt:'Bom.', q:'ok', fb:'Correto, mas curto. Diga o que você gostou: <i>I love the canals!</i>'}]},
+      {en:'Haha, welcome to Holland! You should try a stroopwafel. Very gezellig!', pt:'Haha, bem-vinda à Holanda! Você precisa provar um stroopwafel. Muito gostoso!', choices:[
+        {en:'Thank you! What do you recommend in the city?', pt:'Obrigada! O que você recomenda na cidade?', q:'best', fb:'Excelente: agradeceu e manteve a conversa. Assim nascem amizades!'},
+        {en:'OK, bye.', pt:'Ok, tchau.', q:'ok', fb:'Educado, mas encerrou a conversa. Que tal perguntar <b>What do you recommend?</b>'}]}
+    ]},
+    {t:'choice', q:'Você perguntou se dava para ir a pé ao museu, e um holandês respondeu: <span class="eng">No. Take the tram.</span> O que pensar?', options:['É o jeito holandês: direto, mas não é falta de educação','Ele está bravo comigo','Eu fiz uma pergunta errada'], why:'Os holandeses são diretos. Uma resposta curta não quer dizer que ele não gostou de você.'},
+    {t:'match', pairs:[['Nice to meet you','Prazer em te conhecer'],['What do you recommend?','O que você recomenda?'],['first time','primeira vez'],['weather','tempo (clima)']]},
+    {t:'build', pt:'Você fala inglês?', answer:['Do','you','speak','English?'], extra:['talk','are'], en:'Do you speak English?'}
+  ]
+},
+{
+  id:'s10', emoji:'📞', title:'Ao telefone', sub:'Reservar mesa, soletrar e pedir para repetir',
+  steps:[
+    {t:'explain', kicker:'Etapa 10', title:'Falar inglês ao telefone', body:'<p>Telefonar é mais difícil, porque você não vê a boca da pessoa. Por isso, três regras:</p><p><b>1. Escreva antes</b> o que você vai dizer: o dia, a hora e o seu sobrenome.</p><p><b>2. Peça para repetir</b> ou para falar mais alto. É normal!</p><p><b>3. Soletre</b> o seu nome, letra por letra, em inglês.</p><p>Os holandeses costumam atender dizendo <b>"Met"</b> e o nome (por exemplo, <i>"Met Anna"</i>): quer dizer "Aqui é a Anna".</p><div class="alert">Para ligar da Holanda para o Brasil: <b>00 55</b> + DDD + número. Para a Holanda, o código é <b>+31</b>.</div>'},
+    {t:'phrase', en:"Good evening. I'd like to book a table for one, please.", pt:'Boa noite. Eu gostaria de reservar uma mesa para uma pessoa, por favor.', note:'<b>Book a table</b> = reservar uma mesa. Para duas pessoas: <i>a table for two</i>.'},
+    {t:'phrase', en:"For tomorrow at seven o'clock, please.", pt:'Para amanhã às sete horas, por favor.'},
+    {t:'phrase', en:'Under what name?', v:'m', pt:'Em nome de quem?'},
+    {t:'phrase', en:'Could you spell that, please?', v:'m', pt:'Pode soletrar, por favor?', note:'Treine o seu sobrenome em inglês. Ex.: Silva = <b>S, I, L, V, A</b> (fala-se "és, ai, él, vi, ei").'},
+    {t:'phrase', en:'Sorry, the line is bad. Could you speak up, please?', pt:'Desculpe, a ligação está ruim. Pode falar mais alto, por favor?'},
+    {t:'phrase', en:"We're fully booked tonight.", v:'m', pt:'Estamos lotados hoje à noite.'},
+    {t:'listen', en:"We're fully booked tonight, but we have a table tomorrow at eight.", v:'m', q:'O que o restaurante disse?', options:['Hoje está lotado; amanhã às 8 tem mesa','Hoje tem mesa às 8','Amanhã está fechado'], why:'<b>Fully booked</b> = lotado. <b>Tomorrow at eight</b> = amanhã às oito.'},
+    {t:'fill', text:"I'd like to ___ a table for one.", options:['book','buy','pay'], en:"I'd like to book a table for one.", pt:'Eu gostaria de reservar uma mesa para uma pessoa.', why:'Reservar = <b>book</b>. Também dá para dizer <i>make a reservation</i>.'},
+    {t:'dialog', title:'Reservando o jantar', scene:'Você liga para um restaurante pequeno perto do hotel para jantar amanhã.', who:'Restaurante', v:'m', nodes:[
+      {en:'Good evening, Restaurant De Molen. How can I help you?', pt:'Boa noite, Restaurante De Molen. Como posso ajudar?', choices:[
+        {en:"Good evening. I'd like to book a table for one, please.", pt:'Boa noite. Eu gostaria de reservar uma mesa para uma pessoa, por favor.', q:'best', fb:'Perfeito: cumprimentou e disse o que quer.'},
+        {en:'Table, please.', pt:'Mesa, por favor.', q:'ok', fb:'Ele entende, mas a frase completa evita confusão: <b>I\'d like to book a table for one.</b>'},
+        {en:'I want to eat.', pt:'Eu quero comer.', q:'bad', fb:'Ao telefone, seja clara: você quer <b>reservar uma mesa</b> (<i>book a table</i>).'}]},
+      {en:'Of course. For which day?', pt:'Claro. Para que dia?', choices:[
+        {en:"For tomorrow at seven o'clock, please.", pt:'Para amanhã às sete horas, por favor.', q:'best', fb:'Dia e hora na mesma frase. Ótimo!'},
+        {en:'Tomorrow.', pt:'Amanhã.', q:'ok', fb:'Correto! Ele ainda vai perguntar a hora: já diga junto.'},
+        {en:'Sorry, the line is bad. Could you speak up, please?', pt:'Desculpe, a ligação está ruim. Pode falar mais alto?', q:'ok', fb:'Se não ouviu bem, essa frase é perfeita! Ele vai repetir: <i>For which day?</i>'}]},
+      {en:'Lovely. And under what name?', pt:'Ótimo. E em nome de quem?', choices:[
+        {en:'Silva. S, I, L, V, A.', pt:'Silva. S, I, L, V, A.', q:'best', fb:'Perfeito: disse o nome e já soletrou.'},
+        {en:'Silva.', pt:'Silva.', q:'ok', fb:'Certo! Mas ele provavelmente vai pedir: <i>Could you spell that?</i> Treine as letras.'},
+        {en:'My name.', pt:'Meu nome.', q:'bad', fb:'Diga o seu sobrenome de verdade: <b>Silva</b> (ou o seu).'}]},
+      {en:'Perfect. A table for one, tomorrow at seven. See you then!', pt:'Perfeito. Uma mesa para uma pessoa, amanhã às sete. Até lá!', choices:[
+        {en:'Thank you very much. Goodbye!', pt:'Muito obrigada. Tchau!', q:'best', fb:'Reserva feita, toda em inglês! 🎉'},
+        {en:'Bye.', pt:'Tchau.', q:'ok', fb:'Tudo certo. Um <b>Thank you</b> antes fica ainda melhor.'}]}
+    ]},
+    {t:'choice', q:'A ligação está ruim e você não entendeu nada. O que dizer?', options:['Sorry, the line is bad. Could you speak up, please?','Yes, yes, OK.','Goodbye.'], optPt:['Desculpe, a ligação está ruim. Pode falar mais alto, por favor?', 'Sim, sim, tá bom.', 'Tchau.'], en:'Sorry, the line is bad. Could you speak up, please?', why:'Fingir que entendeu é o pior caminho. Peça para falar mais alto ou repetir.'},
+    {t:'match', pairs:[['book a table','reservar uma mesa'],['fully booked','lotado'],['spell','soletrar'],['tonight','hoje à noite']]},
+    {t:'build', pt:'Pode soletrar, por favor?', answer:['Could','you','spell','that,','please?'], extra:['write','do'], en:'Could you spell that, please?'}
   ]
 }
 ];
@@ -233,7 +364,7 @@ const READINGS = {
     ]},
     questions:[
       {t:'choice', q:'Por que a Marta achou fácil encontrar a mala dela?', options:['Era laranja, com um adesivo de tucano','Era muito pequena','Tinha o nome dela em letras grandes']},
-      {t:'choice', q:'O que a Marta disse para o senhor?', options:["Excuse me, sir! I think that's my suitcase.", 'Hey! Give me my bag!', 'Sorry, is this your toucan?'], en:"Excuse me, sir! I think that's my suitcase.", why:'Educada e firme: <b>Excuse me</b> para chamar a atenção e <b>I think</b> para não acusar ninguém.'},
+      {t:'choice', q:'O que a Marta disse para o senhor?', options:["Excuse me, sir! I think that's my suitcase.", 'Hey! Give me my bag!', 'Sorry, is this your toucan?'], optPt:['Com licença, senhor! Acho que essa é a minha mala.', 'Ei! Me dá a minha mala!', 'Desculpe, este tucano é seu?'], en:"Excuse me, sir! I think that's my suitcase.", why:'Educada e firme: <b>Excuse me</b> para chamar a atenção e <b>I think</b> para não acusar ninguém.'},
       {t:'choice', q:'Qual é a cor nacional da Holanda?', options:['Laranja','Azul','Vermelho']}
     ]
   },
@@ -270,8 +401,60 @@ const READINGS = {
     ]},
     questions:[
       {t:'choice', q:'O que a Lúcia perdeu?', options:['O celular','A carteira','O passaporte']},
-      {t:'choice', q:'Como ela pediu ajuda?', options:["Excuse me, could you help me? I think I've lost my phone.", 'Give me your phone!', 'Where is the driver?'], en:"Excuse me, could you help me? I think I've lost my phone."},
+      {t:'choice', q:'Como ela pediu ajuda?', options:["Excuse me, could you help me? I think I've lost my phone.", 'Give me your phone!', 'Where is the driver?'], optPt:['Com licença, você pode me ajudar? Acho que perdi meu celular.', 'Me dá o seu celular!', 'Onde está o motorista?'], en:"Excuse me, could you help me? I think I've lost my phone."},
       {t:'choice', q:'O que ela fez naquela noite?', options:['Anotou o endereço do hotel num papel e guardou na carteira','Comprou um celular novo','Voltou para o Brasil']}
+    ]
+  },
+  s7: {
+    read:{kind:'story', title:'Coffee, not a coffeeshop', paras:[
+      {en:"Rosa, a nurse from Salvador, wanted a hot coffee on her first morning in Amsterdam. She saw a sign that said \"Coffeeshop\" and walked in. But the place smelled very strange, and nobody was drinking coffee.", pt:'Rosa, uma enfermeira de Salvador, queria um café quentinho na primeira manhã em Amsterdam. Ela viu uma placa que dizia "Coffeeshop" e entrou. Mas o lugar tinha um cheiro muito estranho, e ninguém estava tomando café.'},
+      {en:"The young man behind the counter [[laughed|riu]]. \"You want coffee, right? This is not a café!\" Rosa's face turned red. \"Oh no! Excuse me, how do I get to a real café?\"", pt:'O rapaz atrás do balcão riu. "Você quer café, né? Isto aqui não é cafeteria!" O rosto da Rosa ficou vermelho. "Ai, não! Com licença, como eu chego a uma cafeteria de verdade?"'},
+      {en:"\"Go straight on along the canal and turn left at the bridge. There's a lovely café with the best apple pie in the city.\" \"Is it far?\" Rosa asked. \"No, just five minutes on foot.\"", pt:'"Siga em frente ao longo do canal e vire à esquerda na ponte. Tem um café lindo com a melhor torta de maçã da cidade." "É longe?", Rosa perguntou. "Não, só cinco minutos a pé."'},
+      {en:"On the way, a bike [[bell|campainha]] rang behind her. She was walking on the red bike lane! She jumped onto the [[pavement|calçada]], laughed, and a few minutes later she was eating apple pie with whipped cream.", pt:'No caminho, uma campainha de bicicleta tocou atrás dela. Ela estava andando na ciclovia vermelha! Ela pulou para a calçada, riu e, alguns minutos depois, estava comendo torta de maçã com chantilly.'}
+    ]},
+    questions:[
+      {t:'choice', q:'Por que o rapaz riu da Rosa?', options:['Ela entrou num coffeeshop procurando café','Ela falou holandês errado','Ela pediu torta de maçã sem chantilly'], why:'Na Holanda, <b>coffeeshop</b> vende maconha. Café é no <b>café</b> ou na <b>koffiebar</b>.'},
+      {t:'choice', q:'Como chegar ao café?', options:['Seguir em frente pelo canal e virar à esquerda na ponte','Virar à direita na igreja','Pegar o bonde'], why:'<span class="eng">Go straight on ... turn left at the bridge</span> = siga em frente... vire à esquerda na ponte.'},
+      {t:'choice', q:'Por que a campainha da bicicleta tocou?', options:['Ela estava andando na ciclovia','Ela atravessou no sinal vermelho','Era o barulho do bonde']}
+    ]
+  },
+  s8: {
+    read:{kind:'news', title:'The Netherlands is almost cashless', date:'dezembro de 2026', paras:[
+      {en:"In the Netherlands, most people pay by card or with their phone, even for a coffee. In big cities, many shops have a sign that says \"PIN only\": they don't [[accept|aceitam]] cash at all.", pt:'Na Holanda, a maioria das pessoas paga com cartão ou com o celular, até um cafezinho. Nas cidades grandes, muitas lojas têm uma placa que diz "PIN only": elas não aceitam dinheiro de jeito nenhum.'},
+      {en:"According to the Dutch central bank, about one in ten shops in big cities only accepts cards. And some of them only take [[debit cards|cartões de débito]], not credit cards.", pt:'Segundo o banco central holandês, cerca de uma em cada dez lojas nas cidades grandes só aceita cartão. E algumas delas só aceitam cartão de débito, não de crédito.'},
+      {en:"So before you ask \"How much is this?\", look for the sign at the door. A good plan for tourists: bring a contactless card, a second card, and a few euros for market stalls, which often prefer to be paid in cash.", pt:'Então, antes de perguntar "Quanto custa isto?", procure a placa na porta. Um bom plano para turistas: levar um cartão por aproximação, um segundo cartão e alguns euros para as barracas de feira, que muitas vezes preferem receber em dinheiro.'},
+      {en:"And always keep your receipt: if something is the wrong size, most shops will [[exchange|trocam]] it.", pt:'E sempre guarde o recibo: se alguma coisa ficou no tamanho errado, a maioria das lojas troca.'}
+    ]},
+    questions:[
+      {t:'choice', q:'O que significa a placa "PIN only"?', options:['A loja só aceita cartão','A loja só aceita dinheiro','A loja está fechada']},
+      {t:'choice', q:'Qual é o bom plano para turistas, segundo o texto?', options:['Cartão por aproximação, um segundo cartão e alguns euros','Só dinheiro vivo','Só cartão de crédito']},
+      {t:'choice', q:'Por que guardar o recibo?', options:['Para poder trocar se o tamanho estiver errado','Para pagar menos imposto','Para entrar no museu']}
+    ]
+  },
+  s9: {
+    read:{kind:'story', title:'A very gezellig afternoon', paras:[
+      {en:"Teresa was drinking tea in a small café in Utrecht when an old man asked, \"Is this seat free?\" She said yes, and he sat down. \"Nice to meet you. I'm Henk,\" he said. \"Where are you from?\"", pt:'Teresa estava tomando chá num cafezinho em Utrecht quando um senhor perguntou: "Este lugar está livre?" Ela disse que sim, e ele se sentou. "Prazer em te conhecer. Eu sou o Henk", ele disse. "De onde você é?"'},
+      {en:"\"I'm from Brazil. It's my first time in the Netherlands,\" Teresa answered. \"Do you speak English? Sorry, I don't speak Dutch.\" Henk laughed. \"Of course I speak English! Everybody here does.\"", pt:'"Eu sou do Brasil. É a minha primeira vez na Holanda", Teresa respondeu. "Você fala inglês? Desculpe, eu não falo holandês." Henk riu. "Claro que falo inglês! Todo mundo aqui fala."'},
+      {en:"They talked about the weather, of course. \"In Brazil it's summer now!\" said Teresa. Henk was very [[honest|sincero]]: \"Then why did you come here in winter?\" Teresa laughed. She knew that the Dutch are [[direct|diretos]], and she liked it.", pt:'Eles conversaram sobre o tempo, claro. "No Brasil agora é verão!", disse Teresa. Henk foi bem sincero: "Então por que você veio para cá no inverno?" Teresa riu. Ela sabia que os holandeses são diretos, e gostou disso.'},
+      {en:"\"What do you recommend in Utrecht?\" she asked. Henk drew a little map on a [[napkin|guardanapo]]. When they said goodbye, he smiled: \"This was very gezellig!\" It means cosy and pleasant, and that was exactly the feeling.", pt:'"O que você recomenda em Utrecht?", ela perguntou. Henk desenhou um mapinha num guardanapo. Quando se despediram, ele sorriu: "Isto foi muito gezellig!" Quer dizer aconchegante e agradável, e era exatamente essa a sensação.'}
+    ]},
+    questions:[
+      {t:'choice', q:'O que a Teresa perguntou ao Henk?', options:['Se ele falava inglês','Se ele morava no Brasil','Se ele tinha um mapa']},
+      {t:'choice', q:'Por que o Henk perguntou "por que você veio no inverno?"', options:['Os holandeses são diretos e sinceros','Ele estava bravo com ela','Ele não gostava de turistas'], why:'Ser direto é o jeito holandês, não é grosseria.'},
+      {t:'choice', q:'O que quer dizer <span class="eng">gezellig</span>?', options:['Aconchegante e agradável','Frio e chuvoso','Caro e chique']}
+    ]
+  },
+  s10: {
+    read:{kind:'story', title:'Calling the restaurant', paras:[
+      {en:"Joana wanted to have dinner at a famous fish restaurant in Scheveningen, by the sea. The website said: \"For reservations, please call.\" She was [[nervous|nervosa]], so she wrote everything on a piece of paper first: the day, the time and her name.", pt:'Joana queria jantar num restaurante de peixe famoso em Scheveningen, na beira do mar. O site dizia: "Para reservas, por favor ligue." Ela estava nervosa, então anotou tudo num papel antes: o dia, a hora e o nome dela.'},
+      {en:"\"Met Pieter,\" said a man. Joana didn't understand, but she remembered: that's how the Dutch answer the phone. \"Good evening. I'd like to book a table for one, for tomorrow at seven, please.\"", pt:'"Met Pieter", disse um homem. Joana não entendeu, mas se lembrou: é assim que os holandeses atendem o telefone. "Boa noite. Eu gostaria de reservar uma mesa para uma pessoa, para amanhã às sete, por favor."'},
+      {en:"\"I'm sorry, we're fully booked tomorrow. We have a table on Thursday.\" The line was bad, so Joana said, \"Sorry, could you speak up, please?\" Pieter repeated it more slowly, and she said Thursday was perfect.", pt:'"Sinto muito, amanhã estamos lotados. Temos uma mesa na quinta-feira." A ligação estava ruim, então Joana disse: "Desculpe, pode falar mais alto, por favor?" Pieter repetiu mais devagar, e ela disse que quinta-feira era perfeito.'},
+      {en:"\"Under what name?\" \"Costa. Could I spell it? C, O, S, T, A.\" When she [[hung up|desligou]], Joana was so happy that she danced in her hotel room. Her first phone call in English was a success!", pt:'"Em nome de quem?" "Costa. Posso soletrar? C, O, S, T, A." Quando desligou, Joana estava tão feliz que dançou no quarto do hotel. A primeira ligação dela em inglês foi um sucesso!'}
+    ]},
+    questions:[
+      {t:'choice', q:'O que a Joana fez antes de ligar?', options:['Anotou o dia, a hora e o nome num papel','Treinou com um amigo','Mandou um e-mail'], why:'Escrever antes o que vai dizer deixa a ligação muito mais fácil.'},
+      {t:'choice', q:'O que quer dizer <span class="eng">Met Pieter</span> ao telefone?', options:['Aqui é o Pieter','Encontre o Pieter','O Pieter não está'], why:'Os holandeses costumam atender com <b>Met</b> + o nome.'},
+      {t:'choice', q:'Para quando ficou a reserva?', options:['Quinta-feira','Amanhã às sete','Hoje à noite'], why:'<span class="eng">We\'re fully booked tomorrow</span>: amanhã estava lotado. Ficou para <b>Thursday</b> (quinta-feira).'}
     ]
   }
 };
@@ -319,7 +502,34 @@ const KEYWORDS = [
   {stage:'s6', en:"I'm lost", pt:'estou perdida'},
   {stage:'s6', en:"don't feel well", pt:'não estou me sentindo bem'},
   {stage:'s6', en:'headache', pt:'dor de cabeça'},
-  {stage:'s6', en:'ambulance', pt:'ambulância'}
+  {stage:'s6', en:'ambulance', pt:'ambulância'},
+  {stage:'s7', en:'How do I get to', pt:'Como eu chego a...?'},
+  {stage:'s7', en:'Is it far', pt:'É longe?'},
+  {stage:'s7', en:'on foot', pt:'a pé'},
+  {stage:'s7', en:'Go straight on', pt:'Siga em frente'},
+  {stage:'s7', en:'turn left', pt:'vire à esquerda'},
+  {stage:'s7', en:'turn right', pt:'vire à direita'},
+  {stage:'s7', en:'bike lane', pt:'ciclovia'},
+  {stage:'s8', en:'How much is', pt:'Quanto custa...?'},
+  {stage:'s8', en:'just looking', pt:'só olhando'},
+  {stage:'s8', en:'pay by card', pt:'pagar com cartão'},
+  {stage:'s8', en:'in cash', pt:'em dinheiro'},
+  {stage:'s8', en:'receipt', pt:'recibo'},
+  {stage:'s8', en:'size', pt:'tamanho'},
+  {stage:'s8', en:'fitting room', pt:'provador'},
+  {stage:'s9', en:'Nice to meet you', pt:'Prazer em te conhecer'},
+  {stage:'s9', en:"I'm from Brazil", pt:'Eu sou do Brasil'},
+  {stage:'s9', en:'Do you speak English', pt:'Você fala inglês?'},
+  {stage:'s9', en:"I don't speak Dutch", pt:'Eu não falo holandês'},
+  {stage:'s9', en:'first time', pt:'primeira vez'},
+  {stage:'s9', en:'What do you recommend', pt:'O que você recomenda?'},
+  {stage:'s9', en:'weather', pt:'tempo (clima)'},
+  {stage:'s10', en:'book a table', pt:'reservar uma mesa'},
+  {stage:'s10', en:'fully booked', pt:'lotado'},
+  {stage:'s10', en:'Under what name', pt:'Em nome de quem?'},
+  {stage:'s10', en:'spell', pt:'soletrar'},
+  {stage:'s10', en:'the line is bad', pt:'a ligação está ruim'},
+  {stage:'s10', en:'speak up', pt:'falar mais alto'}
 ];
 
 // Insere cada leitura (texto + perguntas) antes do último exercício da etapa
@@ -328,12 +538,8 @@ STAGES.forEach(s => {
   if (r) s.steps.splice(s.steps.length - 1, 0, {t:'read', ...r.read}, ...r.questions);
 });
 
-const SOON = [
-  {emoji:'☕', title:'Pela cidade', sub:'Cafés, museus e bicicletas'},
-  {emoji:'🛍️', title:'Compras', sub:'Mercado, lojas e tamanhos'},
-  {emoji:'💬', title:'Conversando com holandeses', sub:'Bate-papo e amizades'},
-  {emoji:'📞', title:'Ao telefone', sub:'Ligar para o hotel ou um restaurante'}
-];
+// Etapas que ainda vão ser escritas aparecem como "Em breve". Hoje todas estão liberadas.
+const SOON = [];
 
 /* ---------- Histórias ---------- */
 
@@ -350,7 +556,7 @@ const STORIES = [
   questions:[
     {t:'choice', q:'Por que a Helena estava cansada?', options:['O voo foi longo e ela dormiu pouco','Ela correu pelo aeroporto','Ela estava doente']},
     {t:'choice', q:'O que havia na pasta azul?', options:['Os documentos da viagem','Dinheiro e cartões','Presentes para amigos']},
-    {t:'choice', q:'O que a Helena respondeu quando o oficial perguntou o motivo da visita?', options:["Tourism. I'm here on holiday for three weeks.", 'At a small hotel in Amsterdam.', 'Enjoy your stay.'], en:"Tourism. I'm here on holiday for three weeks."},
+    {t:'choice', q:'O que a Helena respondeu quando o oficial perguntou o motivo da visita?', options:["Tourism. I'm here on holiday for three weeks.", 'At a small hotel in Amsterdam.', 'Enjoy your stay.'], optPt:['Turismo. Estou aqui de férias por três semanas.', 'Num hotel pequeno em Amsterdam.', 'Aproveite a sua estadia.'], en:"Tourism. I'm here on holiday for three weeks."},
     {t:'choice', q:'O que quer dizer a última frase: <span class="eng">Or so she thought.</span>', options:['Pelo menos era o que ela pensava','Ela pensou em voltar ao Brasil','Ela pensou muito antes de responder'], why:'O capítulo termina com um suspense: algo ainda vai acontecer...'}
   ]
 },
@@ -367,15 +573,41 @@ const STORIES = [
     {t:'choice', q:'Onde estava a mala da Helena?', options:['Ainda em São Paulo','Num voo para Londres','Com outro passageiro']},
     {t:'choice', q:'O que o atendente sugeriu?', options:['Comprar o necessário e guardar os recibos','Voltar ao aeroporto no dia seguinte','Comprar uma mala nova'], why:'<span class="eng">Keep the receipts</span> = guardar os recibos. Com eles, a companhia aérea reembolsa.'},
     {t:'choice', q:'<span class="eng">Deliver</span> significa:', options:['Entregar','Perder','Procurar']},
-    {t:'choice', q:'Qual frase a Helena usou no balcão?', options:["My suitcase didn't arrive.", 'I lost my baggages.', 'Where is the belt?'], en:"My suitcase didn't arrive."}
+    {t:'choice', q:'Qual frase a Helena usou no balcão?', options:["My suitcase didn't arrive.", 'I lost my baggages.', 'Where is the belt?'], optPt:['Minha mala não chegou.', 'Perdi minhas bagagens.', 'Onde fica a esteira?'], en:"My suitcase didn't arrive."}
+  ]
+},
+{
+  id:'h3', emoji:'🚲', title:'Capítulo 3: Bicicletas por toda parte', en_title:'Bicycles everywhere',
+  paras:[
+    {en:"The next morning, Helena's suitcase arrived at the hotel, and she was finally ready to see Amsterdam. The [[receptionist|recepcionista]] gave her a map. \"Everything is close,\" he said. \"You can go everywhere on foot.\"", pt:'Na manhã seguinte, a mala da Helena chegou ao hotel, e ela finalmente estava pronta para conhecer Amsterdam. O recepcionista deu um mapa para ela. "Tudo é perto", ele disse. "Dá para ir a todo lugar a pé."'},
+    {en:"Outside, Helena couldn't believe her eyes. There were bicycles everywhere: hundreds of them, parked along the canals, and many more passing very fast. A mother was riding with two children in a big box at the front of her bike!", pt:'Lá fora, Helena não acreditava no que via. Havia bicicletas por toda parte: centenas delas, estacionadas ao longo dos canais, e muitas outras passando bem rápido. Uma mãe pedalava com duas crianças numa caixa grande na frente da bicicleta!'},
+    {en:"Helena was looking at the map when she heard a loud \"Ring! Ring!\" A young man [[shouted|gritou]] something in Dutch. She was standing in the middle of the red bike lane. \"Sorry! Sorry!\" she said, and she ran to the [[pavement|calçada]].", pt:'Helena estava olhando o mapa quando ouviu um "Trim! Trim!" bem alto. Um rapaz gritou alguma coisa em holandês. Ela estava parada no meio da ciclovia vermelha. "Desculpa! Desculpa!", ela disse, e correu para a calçada.'},
+    {en:"An old lady saw everything and smiled. \"Don't worry, it happens to all tourists. Where are you going?\" \"How do I get to the Rijksmuseum?\" asked Helena. \"Go straight on and turn left at the second bridge. And always look both ways!\" Helena laughed. Lesson learned.", pt:'Uma senhora viu tudo e sorriu. "Não se preocupe, isso acontece com todos os turistas. Aonde você vai?" "Como eu chego ao Rijksmuseum?", perguntou Helena. "Siga em frente e vire à esquerda na segunda ponte. E sempre olhe para os dois lados!" Helena riu. Lição aprendida.'}
+  ],
+  questions:[
+    {t:'choice', q:'O que o recepcionista disse sobre a cidade?', options:['Tudo é perto, dá para ir a pé','É preciso pegar táxi para tudo','A cidade é perigosa à noite']},
+    {t:'choice', q:'Por que o rapaz gritou com a Helena?', options:['Ela estava parada na ciclovia','Ela pegou a bicicleta dele','Ela atravessou fora da faixa'], why:'A faixa vermelha é a ciclovia (<b>bike lane</b>). Pedestres ficam na calçada.'},
+    {t:'choice', q:'Como chegar ao Rijksmuseum, segundo a senhora?', options:['Seguir em frente e virar à esquerda na segunda ponte','Virar à direita na primeira ponte','Pegar o bonde número 2'], why:'<span class="eng">Go straight on and turn left at the second bridge.</span>'}
+  ]
+},
+{
+  id:'h4', emoji:'🧀', title:'Capítulo 4: O mercado de queijos', en_title:'The cheese market',
+  paras:[
+    {en:"On Friday, Helena took the train to Alkmaar, a small city famous for its cheese market. At the station she asked, \"Is it far from here?\" \"No, about fifteen minutes on foot,\" said a man. \"Just follow the people with cameras!\"", pt:'Na sexta-feira, Helena pegou o trem para Alkmaar, uma cidadezinha famosa pelo mercado de queijos. Na estação ela perguntou: "É longe daqui?" "Não, uns quinze minutos a pé", disse um homem. "É só seguir as pessoas com câmeras!"'},
+    {en:"In the main square there were hundreds of big yellow cheeses on the ground. Men dressed in white, with colourful hats, carried them on wooden [[stretchers|padiolas]], two men for each stretcher. The crowd [[cheered|aplaudiu]] every time they passed.", pt:'Na praça principal havia centenas de queijos amarelos enormes no chão. Homens vestidos de branco, com chapéus coloridos, carregavam os queijos em padiolas de madeira, dois homens para cada padiola. A multidão aplaudia toda vez que eles passavam.'},
+    {en:"After the show, Helena found a small cheese shop. \"Can I try this one?\" she asked, pointing at an old cheese with little white crystals. It was [[delicious|delicioso]]. \"How much is a small piece?\" \"Six euros,\" said the woman. \"Can I pay by card?\" \"Of course!\"", pt:'Depois do espetáculo, Helena encontrou uma lojinha de queijos. "Posso provar este?", ela perguntou, apontando para um queijo curado com cristaizinhos brancos. Estava delicioso. "Quanto custa um pedaço pequeno?" "Seis euros", disse a mulher. "Posso pagar com cartão?" "Claro!"'},
+    {en:"That evening, Helena ate the cheese in her hotel room with bread and a cup of tea, and she called her son in Brazil. \"Mom, you sound so happy!\" he said. \"I am,\" she answered. \"And I spoke English all day!\"", pt:'Naquela noite, Helena comeu o queijo no quarto do hotel com pão e uma xícara de chá, e ligou para o filho no Brasil. "Mãe, você parece tão feliz!", ele disse. "E estou", ela respondeu. "E falei inglês o dia inteiro!"'}
+  ],
+  questions:[
+    {t:'choice', q:'Como Helena foi até Alkmaar?', options:['De trem','De bicicleta','De ônibus de turismo']},
+    {t:'choice', q:'Como os queijos eram carregados?', options:['Em padiolas de madeira, por dois homens','Em carrinhos de supermercado','De barco pelos canais'], why:'No mercado de Alkmaar, os carregadores de branco levam os queijos em padiolas. O mercado acontece às <b>sextas</b>, de fim de março a fim de setembro, das 10h às 13h.'},
+    {t:'choice', q:'O que Helena perguntou na loja antes de pagar?', options:['Can I pay by card?','Where is the station?','Do you speak Dutch?'], optPt:['Posso pagar com cartão?', 'Onde fica a estação?', 'Você fala holandês?'], en:'Can I pay by card?'}
   ]
 }
 ];
 
-const STORIES_SOON = [
-  {emoji:'🚲', title:'Capítulo 3: Bicicletas por toda parte'},
-  {emoji:'🧀', title:'Capítulo 4: O mercado de queijos'}
-];
+// Capítulos que ainda vão ser escritos aparecem como "Em breve". Hoje todos estão liberados.
+const STORIES_SOON = [];
 
 /* ---------- Simulador de imigração ---------- */
 

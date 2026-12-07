@@ -17,7 +17,7 @@ if (self.HM_CONFIG && self.HM_CONFIG.onesignalAppId) {
 
 const VERSION = 'v4';
 const NETWORK_TIMEOUT = 3000;
-const AUDIO_VERSION = 'yai665';
+const AUDIO_VERSION = '1c4i3xr';
 const CORE = `hello-mae-core-${VERSION}`;
 const MEDIA = 'hello-mae-media';
 
