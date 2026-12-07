@@ -1,0 +1,16 @@
+# Nunca subir chaves, senhas e dados locais
+*.keystore
+*.jks
+signing-key-info.txt
+*.key
+.env
+.env.*
+*.db
+*.sqlite
+
+# Lixo do sistema e de editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+node_modules/

@@ -70,6 +70,16 @@ O número **não** fica no repositório. No celular dela, abra o app com `#admin
 
 **Para mandar uma mensagem:** no painel do OneSignal (funciona no navegador do celular), **Messages → Push → New Push**, escreva o título e o texto e clique em **Send**.
 
+## Widget do Windows (mensagens da mãe)
+
+Um ícone verde "M" perto do relógio que confere a planilha a cada 3 minutos, avisa quando ela manda mensagem e deixa **responder direto no widget** (campo embaixo de cada mensagem, botão Responder ou Ctrl+Enter). A resposta aparece no app dela, no cartão "Respostas do Gui", por 24 horas.
+
+- Instalar (abre junto com o Windows): `powershell -ExecutionPolicy Bypass -File tools\widget-windows\instalar-widget.ps1`
+- Remover: o mesmo comando com `-Remover`
+- Testar sem senha nem internet: `powershell -ExecutionPolicy Bypass -File tools\widget-windows\HelloMae-Widget.ps1 -Demo`
+
+A senha de administrador é pedida na primeira vez e fica só no seu PC, criptografada pelo Windows (`%APPDATA%\HelloMae-Widget`). Ela nunca vai para o repositório.
+
 ## Configurar a planilha de comentários (uns 5 minutos)
 
 1. Crie uma planilha nova no Google Sheets (por exemplo, "Comentários Hello Mãe").
