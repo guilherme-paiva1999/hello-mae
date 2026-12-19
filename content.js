@@ -212,9 +212,9 @@ const STAGES = [
         {en:'Straight on, then right at the church. Is it far from here?', pt:'Em frente, depois à direita na igreja. É longe daqui?', q:'best', fb:'Ótimo: repetiu o caminho para confirmar e ainda perguntou a distância.'},
         {en:'OK.', pt:'Ok.', q:'ok', fb:'Tudo bem, mas repetir o caminho ajuda a não se perder de novo.'},
         {en:'Left at the church?', pt:'À esquerda na igreja?', q:'bad', fb:'Ele disse <b>turn right</b>: à <b>direita</b>. Em dúvida, peça: <i>Could you repeat that, please?</i>'}]},
-      {en:"No, it's only five minutes on foot. Do you have a ticket? They only sell them online.", pt:'Não, são só cinco minutos a pé. Você tem ingresso? Eles só vendem pela internet.', choices:[
-        {en:'Yes, I bought it online. Thank you so much!', pt:'Sim, comprei pela internet. Muito obrigada!', q:'best', fb:'Perfeito! E ótima dica para a viagem: compre o ingresso antes.'},
-        {en:'No. Can I buy it there?', pt:'Não. Posso comprar lá?', q:'ok', fb:'Boa pergunta, mas a resposta é não: na Casa de Anne Frank o ingresso é <b>só pela internet</b>.'}]}
+      {en:"It's only five minutes on foot. Do you have a ticket? You can only buy them online.", pt:'São só cinco minutos a pé. Você tem ingresso? Só dá para comprar pela internet.', choices:[
+        {en:'Yes, I bought it online. Thank you so much!', pt:'Sim, comprei pela internet. Muito obrigada!', q:'best', fb:'Perfeito! Você já tem o ingresso, comprado pela internet. Ótima dica para a viagem: compre antes.'},
+        {en:'No. Can I buy it there?', pt:'Não. Posso comprar lá?', q:'ok', fb:'Boa pergunta! Mas <b>não</b>, lá na porta você <b>não pode</b> comprar. Só dá para comprar <b>pela internet</b>, no site oficial. Compre antes de ir.'}]}
     ]},
     {t:'choice', q:'Você quer tomar um café com torta. Onde você entra?', options:['Num café ou numa koffiebar','Num coffeeshop','Numa apotheek'], why:'Na Holanda, <b>coffeeshop</b> vende maconha. Café de verdade é no <b>café</b> ou na <b>koffiebar</b>. <i>Apotheek</i> é farmácia.'},
     {t:'choice', q:'Você está andando e vê uma faixa avermelhada cheia de bicicletas. O que fazer?', options:['Não andar por ela e atravessar olhando para os dois lados','Andar por ela, porque é mais larga','Parar no meio para tirar foto'], why:'A faixa avermelhada é a ciclovia (<b>bike lane</b>). As bicicletas passam rápido e tocam a campainha: fique na calçada.'},
