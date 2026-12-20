@@ -15,14 +15,14 @@ if (self.HM_CONFIG && self.HM_CONFIG.onesignalAppId) {
   try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
 }
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const NETWORK_TIMEOUT = 3000;
 const AUDIO_VERSION = '5zgc16';
 const CORE = `hello-mae-core-${VERSION}`;
 const MEDIA = 'hello-mae-media';
 
 const SHELL = [
-  './', 'index.html', 'content.js', 'news.js', 'config.js', 'audio/index.js', 'manifest.webmanifest',
+  './', 'index.html', 'content.js', 'news.js', 'config.js', 'audio/index.js', 'vendor/ts-fsrs.umd.js', 'manifest.webmanifest',
   'img/feliz.webp', 'img/triste.webp', 'img/pensativo.webp', 'img/telefone.webp',
   'img/feliz.png', 'img/triste.png', 'img/pensativo.png', 'img/telefone.png',
   'icons/icon-192.png', 'icons/apple-touch-icon.png'

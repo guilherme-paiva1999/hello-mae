@@ -82,6 +82,8 @@ textarea{resize:vertical;min-height:96px}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:10px;font-size:.9rem}
 .two{display:flex;gap:12px}
 .two > *{flex:1}
+.actions .btn.primary + .two{margin-top:12px}
+.phrasecard .back[hidden]{display:none}
 
 /* Avatar */
 .av{display:block;border-radius:22%;flex:none;object-fit:cover;background:var(--surface-2)}
@@ -373,6 +375,7 @@ if (window.HM_CONFIG && HM_CONFIG.onesignalAppId){
   }));
 }
 </script>
+<script src="vendor/ts-fsrs.umd.js"></script>
 <script src="content.js"></script>
 <script src="news.js"></script>
 <script src="audio/index.js"></script>
@@ -394,6 +397,36 @@ const GUI = CFG.contactName || 'Gui';
 
 const KEY = 'hello-mae-v2';
 const INTERVALS = [0,1,2,4,8,15,30];
+/* Repetição espaçada com FSRS (ts-fsrs, licença MIT). Se a biblioteca não carregar, volta às caixas antigas.
+   Sem passos curtos: as frases voltam em dias, não em minutos. Prazo máximo de 30 dias (a viagem é curta). */
+const FSRS_LIB = window.FSRS && window.FSRS.fsrs ? window.FSRS : null;
+const SCHED = FSRS_LIB ? FSRS_LIB.fsrs({enable_short_term:false, enable_fuzz:true, request_retention:0.92, maximum_interval:30}) : null;
+// Cartão de quem já usava as caixas antigas: aproxima o estado para não perder o progresso
+function fsrsCardOf(c){
+  if (c.fsrs) return c.fsrs;
+  const card = FSRS_LIB.createEmptyCard(new Date());
+  const days = INTERVALS[Math.max(0, (c.box||1) - 1)] || 1;
+  if ((c.box||1) > 1){
+    card.state = FSRS_LIB.State.Review; card.stability = Math.max(1, days); card.difficulty = 5;
+    card.reps = c.box - 1; card.scheduled_days = days; card.last_review = new Date(Date.now() - days*864e5);
+  }
+  return card;
+}
+// rating: 1 = não lembrei, 2 = foi difícil, 3 = lembrei. Devolve em quantos dias a frase volta.
+function gradeCard(c, rating){
+  if (!SCHED){
+    if (rating === 1){ c.box = 1; c.due = addDays(today(), 1); }
+    else { c.box = Math.min(c.box + 1, INTERVALS.length - 1); c.due = addDays(today(), INTERVALS[c.box]); }
+    return Math.max(1, INTERVALS[c.box]);
+  }
+  const card = fsrsCardOf(c), now = new Date();
+  const next = SCHED.next(card, now, rating).card;
+  c.fsrs = JSON.parse(JSON.stringify(next));
+  const days = Math.max(1, next.scheduled_days || 1);
+  c.due = addDays(today(), days);
+  c.box = Math.min(INTERVALS.length - 1, Math.max(1, Math.round(Math.log2(days + 1)) + 1));
+  return days;
+}
 const PRAISE = ['Muito bem!','Isso mesmo!','Perfeito!','Mandou bem!','Excelente!','Arrasou!'];
 const OOPS = ['Quase!','Não foi dessa vez','Tudo bem errar!'];
 const ICON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -1219,9 +1252,10 @@ function renderCard(){
       <button class="btn secondary" id="flip" data-act="flip">Mostrar o significado</button>
     </section>
     <footer class="actions" id="actions" hidden>
+      <button class="btn primary" data-act="rv" data-ok="1">Lembrei!</button>
       <div class="two">
+        <button class="btn secondary" data-act="rv" data-ok="2">Foi difícil</button>
         <button class="btn secondary" data-act="rv" data-ok="0">Não lembrei</button>
-        <button class="btn primary" data-act="rv" data-ok="1">Lembrei!</button>
       </div>
     </footer>
   </div>`);
@@ -1702,17 +1736,10 @@ const ACT = {
     $('#actions [data-ok="1"]').focus({preventScroll:true});
   },
   rv(b){
-    const ok = b.dataset.ok === '1', k = R.queue[R.i], c = S.deck[k];
+    const g = b.dataset.ok, ok = g !== '0', k = R.queue[R.i], c = S.deck[k];
     chime(ok);
-    if (ok){
-      if (!R.practice){
-        if (R.missed.has(k)){ c.box = 1; c.due = addDays(today(), 1); }
-        else { c.box = Math.min(c.box + 1, INTERVALS.length - 1); c.due = addDays(today(), INTERVALS[c.box]); }
-      }
-    } else {
-      if (!R.practice){ c.box = 1; c.due = addDays(today(), 1); }
-      if (!R.missed.has(k)){ R.missed.add(k); R.queue.push(k); }
-    }
+    if (!R.practice && !R.missed.has(k)) gradeCard(c, g === '0' ? 1 : g === '2' ? 2 : 3);
+    if (!ok && !R.missed.has(k)){ R.missed.add(k); R.queue.push(k); }
     save();
     R.i++;
     if (R.i < R.queue.length) return renderCard();

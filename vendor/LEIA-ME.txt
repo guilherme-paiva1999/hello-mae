@@ -1,0 +1,2 @@
+ts-fsrs 6.0.1 (MIT) - https://github.com/open-spaced-repetition/ts-fsrs
+Arquivo original, sem alterações: dist/index.umd.js do pacote npm.
