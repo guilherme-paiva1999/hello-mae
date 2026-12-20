@@ -322,6 +322,124 @@ const STAGES = [
     {t:'match', pairs:[['book a table','reservar uma mesa'],['fully booked','lotado'],['spell','soletrar'],['tonight','hoje à noite']]},
     {t:'build', pt:'Pode soletrar, por favor?', answer:['Could','you','spell','that,','please?'], extra:['write','do'], en:'Could you spell that, please?'}
   ]
+},
+{
+  id:'s11', emoji:'🗣️', title:'Falar para ser entendida', sub:'Pronúncia: os sons que mais atrapalham',
+  steps:[
+    {t:'explain', kicker:'Etapa 11', title:'Não precisa de sotaque perfeito', body:'<p>Para ser entendida na Holanda, você <b>não precisa</b> falar como uma inglesa. Três cuidados já resolvem quase tudo:</p><p><b>1. Termine a palavra sem "i" no final.</b> Em português quase nunca terminamos em p, t, k, b, d, g, então tendemos a soltar um "i" extra: <i>map</i> vira "mépi". Corte o som e pronto.</p><p><b>2. Acerte a sílaba forte.</b> Em <b>PASS</b>port, a força vai na primeira. Errar a sílaba forte atrapalha mais do que errar uma letra.</p><p><b>3. Dê força às palavras importantes</b> e fale as pequenas (<i>to, a, of</i>) de leve.</p><div class="alert">Os holandeses falam muito bem inglês e são pacientes. Se não entenderem, repita mais devagar. Não tem problema!</div>'},
+    {t:'phrase', en:'Where is the station?', pt:'Onde fica a estação?', note:'Em <b>station</b>, comece direto no "s" e depois o "t". Não diga "istêishon"; o português coloca um "i" antes, o inglês não.'},
+    {t:'phrase', en:'Can I have a map, please?', pt:'Posso ter um mapa, por favor?', note:'<b>map</b> termina em "p" cortado, sem vogal: "mép", e não "mépi". Feche os lábios no final.'},
+    {t:'phrase', en:'Thank you very much.', pt:'Muito obrigada.', note:'No <b>th</b> de <i>thank</i>, ponha a ponta da língua entre os dentes e sopre, sem voz. Não é "s" nem "t".'},
+    {t:'phrase', en:'This is my passport.', pt:'Este é o meu passaporte.', note:'No <b>th</b> de <i>this</i>, a língua fica entre os dentes, mas com voz (vibra). E a força vai em <b>PASS</b>port.'},
+    {t:'phrase', en:'My hotel is near the airport.', pt:'Meu hotel fica perto do aeroporto.', note:'<b>hotel</b>: o "h" é só um sopro leve, e a força vai no final (ho-<b>TEL</b>). <b>airport</b>: força na primeira parte (<b>AIR</b>-port).'},
+    {t:'phrase', en:"I'd like a single ticket, please.", pt:'Eu gostaria de uma passagem de ida, por favor.', note:'Ritmo: dê força nas palavras-chave: "I\'d <b>LIKE</b> a <b>SIN</b>gle <b>TI</b>cket". O <i>a</i> sai bem fraco.'},
+    {t:'listen', en:"I can't pay by card.", v:'m', q:'O que ele disse?', options:['Eu não consigo pagar com cartão','Eu consigo pagar com cartão','Eu quero pagar em dinheiro'], why:'<b>can\'t</b> (não posso) é forte e longo; <b>can</b> (posso) quase some. Preste atenção: essa diferença muda tudo!'},
+    {t:'listen', en:'I can pay by card.', v:'m', q:'O que ele disse?', options:['Eu consigo pagar com cartão','Eu não consigo pagar com cartão','Eu perdi o cartão'], why:'<b>can</b> aqui é fraquinho, quase "kn". Se fosse <i>can\'t</i>, a palavra seria forte e longa.'},
+    {t:'choice', q:'Como se diz a palavra <b>map</b> em inglês?', options:['Cortando o som no "p", sem vogal extra','Soltando um "i" no final: "mépi"','Como em português: "mapa"'], why:'Termine em <b>p</b>, com os lábios fechados. O "i" no final é o erro mais comum de brasileiros.'},
+    {t:'choice', q:'Qual é a sílaba forte de <b>passport</b>?', options:['A primeira: PASS-port','A segunda: pass-PORT'], why:'<b>PASS</b>port: força na primeira sílaba. A segunda fica fraca.'},
+    {t:'match', pairs:[['station','estação'],['airport','aeroporto'],['passport','passaporte'],['map','mapa']]},
+    {t:'build', pt:'Pode falar mais devagar, por favor?', answer:['Could','you','speak','more','slowly,','please?'], extra:['fast','much'], en:'Could you speak more slowly, please?'}
+  ]
+},
+{
+  id:'s12', emoji:'🔢', title:'Números, horas e preços', sub:'13 ou 30? Meia-hora e horários de trem',
+  steps:[
+    {t:'explain', kicker:'Etapa 12', title:'Números que confundem', body:'<p>Na hora de pagar, estes pares enganam até quem fala bem:</p><p><b>13 × 30</b>: <i>thirteen</i> tem a força no <b>final</b> (thir-<b>TEEN</b>) e o "t" aparece. <i>Thirty</i> tem a força no <b>começo</b> (<b>THIR</b>-dy). Vale também para 14/40, 15/50, 16/60...</p><p><b>Preços:</b> €12,50 fala-se <i>"twelve fifty"</i>. €2,10 é <i>"two euros ten"</i>.</p><p><b>Horas:</b> <i>half past seven</i> = <b>7h30</b>. Nos painéis de trem a hora vem em 24 horas: 14:35 = <i>"fourteen thirty-five"</i>.</p><div class="alert">Na dúvida, <b>repita o número</b> e peça confirmação: <i>"Thirty? Three-zero?"</i> Ou peça para escrever.</div>'},
+    {t:'phrase', en:'It costs thirteen euros.', pt:'Custa treze euros.', note:'<b>thir-TEEN</b>: força no final, com o "t" bem claro.'},
+    {t:'phrase', en:'It costs thirty euros.', pt:'Custa trinta euros.', note:'<b>THIR-ty</b>: força no começo, o final é fraco.'},
+    {t:'phrase', en:"That's twelve euros fifty.", v:'m', pt:'São doze euros e cinquenta.', note:'Em inglês falam-se os dois pares de números: <b>twelve fifty</b> = 12,50.'},
+    {t:'phrase', en:'The train leaves at half past seven.', v:'m', pt:'O trem sai às sete e meia.', note:'<b>Half past seven</b> = 7h30. <b>Quarter past</b> = e quinze. <b>Quarter to</b> = quinze para.'},
+    {t:'phrase', en:'My room number is two-oh-five.', pt:'O número do meu quarto é 205.', note:'Em telefone e quarto, o zero costuma ser falado <b>"oh"</b> (como a letra O).'},
+    {t:'phrase', en:'The train leaves at fourteen thirty-five.', v:'m', pt:'O trem sai às 14h35.', note:'Nos painéis de trem a hora vem em 24 horas: 14:35 = <i>fourteen thirty-five</i>.'},
+    {t:'listen', en:"That'll be fifteen euros, please.", v:'m', q:'Quanto ele cobrou?', options:['15 euros','50 euros','5 euros'], why:'<b>fifteen</b> = 15 (força no final: fif-<b>TEEN</b>). <b>Fifty</b> = 50.'},
+    {t:'listen', en:'The ticket is forty euros.', v:'m', q:'Quanto custa o ingresso?', options:['40 euros','14 euros','4 euros'], why:'<b>Forty</b> = 40 (<b>FOR</b>-dy). <b>Fourteen</b> = 14 (four-<b>TEEN</b>).'},
+    {t:'listen', en:'The museum opens at half past nine.', v:'m', q:'A que horas o museu abre?', options:['9h30','9h','10h30'], why:'<b>Half past nine</b> = nove e meia = 9h30.'},
+    {t:'fill', text:'The museum opens ___ ten o\'clock.', options:['at','in','on'], en:"The museum opens at ten o'clock.", pt:'O museu abre às dez horas.', why:'Para horas, use <b>at</b>: <i>at seven</i>, <i>at half past nine</i>.'},
+    {t:'dialog', title:'Pagando no quiosque', scene:'Você compra um ingresso numa máquina com atendente e precisa entender o preço.', who:'Atendente', v:'m', nodes:[
+      {en:"That'll be twelve euros fifty, please.", pt:'Vai dar doze euros e cinquenta, por favor.', choices:[
+        {en:'Twelve fifty. Can I pay by card?', pt:'Doze e cinquenta. Posso pagar com cartão?', q:'best', fb:'Perfeito: repetiu o valor para confirmar e já perguntou como pagar.'},
+        {en:'OK.', pt:'Ok.', q:'ok', fb:'Funciona, mas repetir o valor evita surpresa: <b>Twelve fifty?</b>'},
+        {en:'Fifteen? That is expensive!', pt:'Quinze? Que caro!', q:'bad', fb:'Ele disse <b>twelve fifty</b> (12,50), e não <i>fifteen</i> (15). Quando tiver dúvida, peça: <i>Could you write it down?</i>'}]},
+      {en:'Yes, of course. Please tap your card here.', pt:'Sim, claro. Por favor, encoste o cartão aqui.', choices:[
+        {en:'Thank you. Could I have a receipt, please?', pt:'Obrigada. Pode me dar o recibo, por favor?', q:'best', fb:'Ótimo: agradeceu e pediu o recibo, que é útil guardar.'},
+        {en:'Thank you.', pt:'Obrigada.', q:'ok', fb:'Perfeito e educado. Se quiser o recibo: <b>Could I have a receipt?</b>'}]}
+    ]},
+    {t:'choice', q:'O vendedor diz "fifty euros". Quanto é?', options:['€50','€15','€5'], why:'<b>Fifty</b> = 50 (força no começo). <b>Fifteen</b> = 15 (força no final).'},
+    {t:'match', pairs:[['thirteen','13'],['thirty','30'],['fifteen','15'],['fifty','50']]},
+    {t:'build', pt:'Posso pagar com cartão?', answer:['Can','I','pay','by','card?'], extra:['at','to'], en:'Can I pay by card?'}
+  ]
+},
+{
+  id:'s13', emoji:'🍽️', title:'Restaurante e café', sub:'Pedir, falar de alergia e pedir a conta',
+  steps:[
+    {t:'explain', kicker:'Etapa 13', title:'Comer fora sem susto', body:'<p>Num restaurante holandês, o garçom costuma <b>deixar você à vontade</b> e a <b>conta só chega se você pedir</b>. Levante a mão e diga: <i>"The bill, please."</i></p><p><b>Gorjeta</b> (<i>tip</i>) não é obrigatória na Holanda. Muita gente só arredonda o valor.</p><p>Se você tem alguma <b>alergia</b>, avise logo ao pedir: <i>"I\'m allergic to ..."</i>. Para levar a comida, diga <b>take away</b>.</p>'},
+    {t:'phrase', en:'A table for one, please.', pt:'Uma mesa para uma pessoa, por favor.'},
+    {t:'phrase', en:'Could I see the menu, please?', pt:'Posso ver o cardápio, por favor?'},
+    {t:'phrase', en:"I'll have the soup, please.", pt:'Vou querer a sopa, por favor.', note:'<b>I\'ll have</b> = vou querer. É o jeito mais comum de pedir.'},
+    {t:'phrase', en:"I'm allergic to nuts.", pt:'Sou alérgica a nozes e castanhas.', note:'<b>I\'m allergic to</b> + o que causa alergia: <i>nuts</i> (castanhas), <i>milk</i> (leite), <i>eggs</i> (ovos).'},
+    {t:'phrase', en:'Could I have some tap water, please?', pt:'Pode me trazer água da torneira, por favor?', note:'<b>Tap water</b> = água da torneira. Se preferir com gás: <i>sparkling water</i>; sem gás: <i>still water</i>.'},
+    {t:'phrase', en:'Could we have the bill, please?', v:'m', pt:'Pode trazer a conta, por favor?'},
+    {t:'phrase', en:'Can I have this to take away, please?', pt:'Posso levar isto para viagem, por favor?', note:'<b>Take away</b> = para levar. Em inglês dos EUA se diz <i>to go</i>.'},
+    {t:'listen', en:'Would you like anything to drink?', v:'m', q:'O que o garçom perguntou?', options:['Você quer algo para beber?','Você quer a conta?','Você tem reserva?'], why:'<b>Anything to drink</b> = algo para beber.'},
+    {t:'listen', en:'Is that to eat in or to take away?', v:'m', q:'O que o atendente perguntou?', options:['Vai comer aqui ou levar?','Vai pagar em dinheiro ou cartão?','É para uma pessoa?'], why:'<b>Eat in</b> = comer no local. <b>Take away</b> = levar.'},
+    {t:'fill', text:"I'm ___ to nuts.", options:['allergic','afraid','angry'], en:"I'm allergic to nuts.", pt:'Sou alérgica a castanhas.', why:'Alergia em inglês: <b>allergic to</b>.'},
+    {t:'dialog', title:'No café', scene:'Você entra num café para tomar um cappuccino com uma fatia de torta.', who:'Atendente', v:'m', nodes:[
+      {en:'Hello! Are you ready to order?', pt:'Olá! Já escolheu o pedido?', choices:[
+        {en:'Yes, a cappuccino and a slice of apple pie, please.', pt:'Sim, um cappuccino e uma fatia de torta de maçã, por favor.', q:'best', fb:'Pedido completo e educado.'},
+        {en:'Not yet. Could I see the menu, please?', pt:'Ainda não. Posso ver o cardápio, por favor?', q:'ok', fb:'Boa resposta se ainda não escolheu.'},
+        {en:'Give me coffee.', pt:'Me dá um café.', q:'bad', fb:'Soa seco. Use <b>I\'d like ... , please</b> ou <b>Could I have ...?</b>'}]},
+      {en:'Is that to eat in or to take away?', pt:'É para comer aqui ou levar?', choices:[
+        {en:'To eat in, please.', pt:'Para comer aqui, por favor.', q:'best', fb:'Claro e educado.'},
+        {en:'To take away, please.', pt:'Para levar, por favor.', q:'ok', fb:'Também certa, se você quer levar.'},
+        {en:'Yes.', pt:'Sim.', q:'bad', fb:'A pergunta tem <b>or</b> (ou): escolha uma das opções, não responda "yes".'}]},
+      {en:'Anything else?', pt:'Mais alguma coisa?', choices:[
+        {en:'No, thank you. Could I have the bill, please?', pt:'Não, obrigada. Pode trazer a conta, por favor?', q:'best', fb:'Perfeito: recusou com educação e já pediu a conta.'},
+        {en:'No, thanks.', pt:'Não, obrigada.', q:'ok', fb:'Certo! Ele vai perguntar como você quer pagar.'}]},
+      {en:"That's seven euros fifty. Card or cash?", pt:'São sete euros e cinquenta. Cartão ou dinheiro?', choices:[
+        {en:'Card, please.', pt:'Cartão, por favor.', q:'best', fb:'Escolheu uma opção. Ótimo!'},
+        {en:'Cash, please.', pt:'Dinheiro, por favor.', q:'ok', fb:'Também certa. Muitos lugares na Holanda só aceitam cartão, então vale perguntar antes.'},
+        {en:'Yes.', pt:'Sim.', q:'bad', fb:'De novo a pergunta com <b>or</b>: diga <b>card</b> ou <b>cash</b>.'}]}
+    ]},
+    {t:'choice', q:'Você quer pedir a conta. O que diz?', options:['Could we have the bill, please?','Could we have the menu, please?','Could we have a table, please?'], optPt:['Pode trazer a conta, por favor?','Pode trazer o cardápio, por favor?','Pode nos dar uma mesa, por favor?'], en:'Could we have the bill, please?', why:'<b>Bill</b> = conta. <b>Menu</b> = cardápio.'},
+    {t:'match', pairs:[['the bill','a conta'],['take away','para levar'],['tap water','água da torneira'],['allergic','alérgica']]},
+    {t:'build', pt:'Pode trazer a conta, por favor?', answer:['Could','we','have','the','bill,','please?'], extra:['menu','take'], en:'Could we have the bill, please?'}
+  ]
+},
+{
+  id:'s14', emoji:'🧭', title:'Socorro e pegadinhas', sub:'Pedir ajuda, roubo e palavras traiçoeiras',
+  steps:[
+    {t:'explain', kicker:'Etapa 14', title:'Quando algo dá errado', body:'<p>Se perder o passaporte ou roubarem a bolsa, o primeiro passo é <b>avisar a polícia</b> e depois o consulado do Brasil. Guarde uma <b>foto do passaporte</b> no celular e uma cópia em papel, separada da bolsa.</p><p>Para casos urgentes (alguém ferido, perigo), o número é o <b>112</b>, como você viu na etapa 6.</p><div class="alert">Se não entender algo, nunca finja que entendeu. Peça: <i>"Sorry, I didn\'t understand. Could you say that again?"</i></div>'},
+    {t:'phrase', en:"Sorry, I didn't understand. Could you say that again?", pt:'Desculpe, não entendi. Pode repetir?'},
+    {t:'phrase', en:'Could you write it down, please?', pt:'Pode escrever, por favor?'},
+    {t:'phrase', en:'Could you show me on the map?', pt:'Pode me mostrar no mapa?'},
+    {t:'phrase', en:'My bag was stolen.', pt:'Roubaram a minha bolsa.', note:'<b>Stolen</b> é o passado de <i>steal</i> (roubar). Se você perdeu em vez de ser roubada, diga <i>I\'ve lost my bag</i>.'},
+    {t:'phrase', en:"I've lost my passport.", pt:'Perdi o meu passaporte.'},
+    {t:'phrase', en:'Please call the police.', pt:'Por favor, chame a polícia.'},
+    {t:'listen', en:'Are you hurt? Do you need help?', v:'m', q:'O que ele perguntou?', options:['Você está ferida? Precisa de ajuda?','Você está perdida? Quer um mapa?','Você tem seguro?'], why:'<b>Hurt</b> = machucada, ferida. <b>Do you need help?</b> = você precisa de ajuda?'},
+    {t:'listen', en:'You need to report it to the police.', v:'m', q:'O que ele disse que você precisa fazer?', options:['Avisar a polícia','Chamar um táxi','Pagar a conta'], why:'<b>Report it</b> = comunicar, registrar a ocorrência.'},
+    {t:'fill', text:'My bag was ___.', options:['stolen','steal','stealing'], en:'My bag was stolen.', pt:'Roubaram a minha bolsa.', why:'Depois de <b>was</b> vem o particípio: <b>stolen</b>.'},
+    {t:'explain', kicker:'Pegadinhas', title:'Palavras que enganam', body:'<p>Algumas palavras parecem português, mas <b>significam outra coisa</b>:</p><p><b>push</b> = <b>empurrar</b> (não puxar). Puxar é <i>pull</i>. Veja nas portas!</p><p><b>parents</b> = <b>pais</b> (não parentes). Parentes é <i>relatives</i>.</p><p><b>library</b> = <b>biblioteca</b> (não livraria). Livraria é <i>bookstore</i>.</p><p><b>actually</b> = <b>na verdade</b> (não "atualmente").</p><p><b>pretend</b> = <b>fingir</b> (não pretender). Para dizer "pretendo", use <i>I plan to</i> ou <i>I\'m going to</i>.</p>'},
+    {t:'choice', q:'Na porta está escrito <b>PULL</b>. O que fazer?', options:['Puxar a porta','Empurrar a porta','Esperar alguém abrir'], why:'<b>Pull</b> = puxe. <b>Push</b> = empurre.'},
+    {t:'choice', q:'Alguém diz: "My parents live in Brazil." Quem mora no Brasil?', options:['Os pais dele','Os parentes dele','Os vizinhos dele'], why:'<b>Parents</b> = pais. Parentes = <i>relatives</i>.'},
+    {t:'choice', q:'Where can you borrow books for free?', options:['In a library','In a bookstore','In a pharmacy'], optPt:['Numa biblioteca','Numa livraria','Numa farmácia'], optLang:'en', en:'Where can you borrow books for free?', why:'<b>Library</b> = biblioteca. <b>Bookstore</b> = livraria.'},
+    {t:'dialog', title:'Registrando um roubo', scene:'Roubaram sua bolsa perto da estação. Você vai a um policial pedir ajuda.', who:'Policial', v:'m', nodes:[
+      {en:'Good afternoon. How can I help you?', pt:'Boa tarde. Como posso ajudar?', choices:[
+        {en:'Good afternoon. My bag was stolen. I need to report it.', pt:'Boa tarde. Roubaram a minha bolsa. Preciso registrar.', q:'best', fb:'Clara e completa: disse o que aconteceu e o que quer.'},
+        {en:'Bag. Stolen.', pt:'Bolsa. Roubada.', q:'ok', fb:'Ele entende, mas a frase completa é mais clara: <b>My bag was stolen.</b>'},
+        {en:'I lost my hotel.', pt:'Eu perdi o meu hotel.', q:'bad', fb:'Não é isso! Você foi roubada: <b>My bag was stolen.</b>'}]},
+      {en:'I am sorry to hear that. Where did it happen?', pt:'Sinto muito. Onde aconteceu?', choices:[
+        {en:'Near the central station, about an hour ago.', pt:'Perto da estação central, há mais ou menos uma hora.', q:'best', fb:'Ótimo: disse o lugar e o tempo.'},
+        {en:"Sorry, I didn't understand. Could you say that again?", pt:'Desculpe, não entendi. Pode repetir?', q:'ok', fb:'Se não entendeu, essa é a frase certa! Ele vai repetir.'}]},
+      {en:'What was in the bag?', pt:'O que havia na bolsa?', choices:[
+        {en:'My passport, my phone and my wallet.', pt:'Meu passaporte, meu celular e minha carteira.', q:'best', fb:'Lista clara. Dá para falar tudo numa frase só.'},
+        {en:'Many things.', pt:'Muitas coisas.', q:'ok', fb:'Ele vai querer detalhes: diga <b>my passport, my phone...</b>'}]},
+      {en:'Please write your name and your hotel address here.', pt:'Por favor, escreva aqui seu nome e o endereço do hotel.', choices:[
+        {en:'Of course. Thank you for your help.', pt:'Claro. Obrigada pela ajuda.', q:'best', fb:'Educada até o fim! 👏'},
+        {en:'Could you show me where, please?', pt:'Pode me mostrar onde, por favor?', q:'ok', fb:'Boa pergunta se você não viu o lugar.'}]}
+    ]},
+    {t:'match', pairs:[['push','empurrar'],['pull','puxar'],['parents','pais'],['library','biblioteca']]},
+    {t:'build', pt:'Roubaram a minha bolsa.', answer:['My','bag','was','stolen.'], extra:['is','steal'], en:'My bag was stolen.'}
+  ]
 }
 ];
 
@@ -529,7 +647,19 @@ const KEYWORDS = [
   {stage:'s10', en:'Under what name', pt:'Em nome de quem?'},
   {stage:'s10', en:'spell', pt:'soletrar'},
   {stage:'s10', en:'the line is bad', pt:'a ligação está ruim'},
-  {stage:'s10', en:'speak up', pt:'falar mais alto'}
+  {stage:'s10', en:'speak up', pt:'falar mais alto'},
+  {stage:'s11', en:'Could you speak more slowly', pt:'Pode falar mais devagar?'},
+  {stage:'s11', en:'I can\'t', pt:'Eu não consigo / não posso'},
+  {stage:'s11', en:'Thank you very much', pt:'Muito obrigada'},
+  {stage:'s12', en:'half past', pt:'e meia (7h30 = half past seven)'},
+  {stage:'s12', en:'Can I pay by card', pt:'Posso pagar com cartão?'},
+  {stage:'s12', en:'receipt', pt:'recibo'},
+  {stage:'s13', en:'the bill', pt:'a conta'},
+  {stage:'s13', en:'take away', pt:'para levar'},
+  {stage:'s13', en:"I'm allergic to", pt:'Sou alérgica a'},
+  {stage:'s14', en:'Could you write it down', pt:'Pode escrever?'},
+  {stage:'s14', en:'was stolen', pt:'foi roubado(a)'},
+  {stage:'s14', en:'Could you say that again', pt:'Pode repetir?'}
 ];
 
 // Insere cada leitura (texto + perguntas) antes do último exercício da etapa

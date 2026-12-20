@@ -7,7 +7,7 @@ App de inglês (nível B1) feito para a minha mãe se preparar para a viagem à 
 
 ## O que tem
 
-- **Sua viagem (10 etapas):** No avião → Imigração em Schiphol → Bagagem e alfândega → Trem até Amsterdam → Hotel → Ajuda e emergências → Pela cidade → Compras → Conversando com holandeses → Ao telefone
+- **Sua viagem (14 etapas):** No avião → Imigração em Schiphol → Bagagem e alfândega → Trem até Amsterdam → Hotel → Ajuda e emergências → Pela cidade → Compras → Conversando com holandeses → Ao telefone → Falar para ser entendida → Números, horas e preços → Restaurante e café → Socorro e pegadinhas
 - **Situações reais:** conversas em que ela escolhe a resposta e recebe retorno (ótima, funciona ou problema)
 - **Histórias:** "Helena em Amsterdam", em 4 capítulos (a fila da imigração, a mala perdida, as bicicletas e o mercado de queijos), com tradução ao tocar nas palavras destacadas
 - **Jogos:** Simulador de imigração, Ditado, Caça ao erro e Contra o tempo

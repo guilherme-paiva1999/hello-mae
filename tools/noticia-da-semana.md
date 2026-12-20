@@ -12,7 +12,7 @@ Site: https://guilherme-paiva1999.github.io/hello-mae/
 1. Entre na pasta do repositório e atualize: `git pull --ff-only`.
 2. Leia o `news.js` para ver as notícias que já existem (não repita assuntos) e o formato.
    - Se já existir uma notícia com o `id` de hoje (AAAA-MM-DD), pare sem mudar nada.
-3. Leia a lista `KEYWORDS` no `content.js`: são as expressões que ela aprende em cada etapa do curso (s1 = avião, s2 = imigração, s3 = bagagem, s4 = trem, s5 = hotel, s6 = emergências, s7 = pela cidade, s8 = compras, s9 = conversando com holandeses, s10 = ao telefone). O objetivo da notícia é ela **praticar o que acabou de aprender**.
+3. Leia a lista `KEYWORDS` no `content.js`: são as expressões que ela aprende em cada etapa do curso (s1 = avião, s2 = imigração, s3 = bagagem, s4 = trem, s5 = hotel, s6 = emergências, s7 = pela cidade, s8 = compras, s9 = conversando com holandeses, s10 = ao telefone, s11 = pronúncia, s12 = números, horas e preços, s13 = restaurante e café, s14 = socorro e pegadinhas). O objetivo da notícia é ela **praticar o que acabou de aprender**.
 4. Encontre **uma notícia real dos últimos 7 dias** sobre a Holanda, leve e útil para uma turista: cultura, viagem, transporte, turismo, comida, eventos, natureza, curiosidades, aniversários históricos, esporte.
    - **Evite:** política, crime, violência, guerras, desastres, mortes, doenças e qualquer assunto triste ou polêmico.
    - Fontes boas: dutchnews.nl, nltimes.nl, iamexpat.nl, nos.nl (inglês).
